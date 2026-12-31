@@ -9,8 +9,6 @@
     <path fill="#35c4ae" d="M28 42 C58 24 94 28 116 56 L116 116 C94 92 58 86 28 98 Z"/>
     <!-- Right page of the open book, in brand yellow. -->
     <path fill="#ffc93c" d="M212 42 C182 24 146 28 124 56 L124 116 C146 92 182 86 212 98 Z"/>
-    <!-- Small teal dart where the two pages meet in the middle. -->
-    <path fill="#35c4ae" d="M124 62 L139 85 L124 97 Z"/>
   </g>
   <!-- Sparkle above the book, in gold, centred at the top. -->
   <path fill="#ffd93d" d="M32 3 C33.2 8.5 35.5 10.8 41 12 C35.5 13.2 33.2 15.5 32 21 C30.8 15.5 28.5 13.2 23 12 C28.5 10.8 30.8 8.5 32 3 Z"/>
