@@ -41,6 +41,7 @@
         --muted:#aab3d6;     /* softer text for supporting lines */
         --teal:#3fd9c0;      /* brand teal accent */
         --yellow:#ffd93d;    /* brand yellow accent */
+        --spark:#fdf6e0;      /* logo sparkle colour on dark backgrounds */
         color-scheme:dark;   /* scrollbars and controls match the dark theme */
       }
       /* ===== Light palette =====
@@ -53,6 +54,7 @@
         --muted:#57607e;     /* softer text for supporting lines */
         --teal:#0e7a68;      /* deeper teal so it stays readable on white */
         --yellow:#b97f06;    /* deeper amber so it stays readable on white */
+        --spark:#e79d00;      /* logo sparkle colour on light backgrounds */
         color-scheme:light;  /* scrollbars and controls match the light theme */
       }
       /* Border-box everywhere so padding never widens elements past the screen. */
@@ -95,6 +97,8 @@
       .section h2{font-family:"Baloo 2",system-ui,sans-serif; margin:0 0 6px; font-size:1.3rem}
       /* Section body text in the softer colour. */
       .section p{color:var(--muted); margin:0}
+      /* The brand logo above the page title: centred, modest size. */
+      .logo-mark{display:block; margin:10px auto 4px; width:84px; height:auto}
       /* Footer line: small, soft, honest. */
       footer{margin-top:40px; color:var(--muted); font-size:.9rem; text-align:center}
       footer a{color:var(--muted)}
@@ -108,6 +112,18 @@
         <button class="theme-toggle" id="themeToggle" type="button">☀ Light mode</button>
       </div>
 
+      <!-- The brand mark: an open book (teal + yellow pages) with a sparkle,
+           rebuilt as inline vector code so it stays crisp at any size. -->
+      <svg class="logo-mark small" viewBox="0 0 240 150" role="img" aria-label="Two Teachers Make logo — an open book">
+        <!-- Left page, in brand teal. -->
+        <path fill="#35c4ae" d="M28 42 C58 24 94 28 116 56 L116 116 C94 92 58 86 28 98 Z"/>
+        <!-- Right page, in brand yellow. -->
+        <path fill="#ffc93c" d="M212 42 C182 24 146 28 124 56 L124 116 C146 92 182 86 212 98 Z"/>
+        <!-- The small teal dart where the pages meet, as in the original artwork. -->
+        <path fill="#35c4ae" d="M124 62 L139 85 L124 97 Z"/>
+        <!-- The sparkle above the book; its colour swaps with the theme (see --spark). -->
+        <path fill="var(--spark)" d="M120 2 C123.5 16 129.5 22 143 26 C129.5 30 123.5 36 120 50 C116.5 36 110.5 30 97 26 C110.5 22 116.5 16 120 2 Z"/>
+      </svg>
       <!-- Title and the short version. -->
       <h1>Who <span class="accent">we</span> are</h1>
       <p class="intro">Two practising teachers, one shared habit: when the resource we need doesn't exist, we make it.</p>
