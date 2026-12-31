@@ -6,7 +6,7 @@
   Règles : indices après 2 erreurs (forme complète en exemple) ou achetés 30 or (version coup de pouce — jamais la réponse) · patience achetable 50 or · déblocage des temps par potions servies (Moyen) · minuteurs uniformes de 5 min
 -->
 <!DOCTYPE html>
-<!-- L'ATELIER DES POTIONS — GREYBLOCK PROTOTYPE (no art, all gameplay) -->
+<!-- L'ATELIER DES POTIONS — prototype (greyblock de réserve + art procédural intégré) -->
 <!-- HOW TO PORT THE ART IN WHEN IT IS DONE: scroll to the PAINTERS registry in the script below. -->
 <!-- Every visual in this file is drawn by drawAsset(name, ...). If PAINTERS[name] is null, a labelled grey block is drawn instead. -->
 <!-- To port a finished procedural painter: paste its function into the ART PORT-IN ZONE and set PAINTERS[name] to it. Nothing else changes. -->
@@ -54,7 +54,6 @@
   #bar { display: flex; gap: 10px; align-items: center; padding-top: 8px; flex-wrap: wrap; }
   #bar span { font-size: 14px; color: #bbb; }
 </style>
-
 <style>
   /* ===== SITE FIT OVERRIDE — twoteachersmake.ca copy only =====
      This block is NOT in the game's own source file; it exists only in the copy
@@ -97,6 +96,7 @@
     #wrap { width: min(1376px, 100%, calc((100dvh - 128px) * 1.7917)); }
   }
 </style>
+
 </head>
 <body>
 <div id="wrap">
@@ -134,8 +134,8 @@
       <h2>Mini-leçon — conjuguer dans l’atelier</h2>
       <div style="max-width:680px;font-size:16.5px;line-height:1.5;color:#fbf2dc;">
         <p><strong style="color:#f6c563;">Présent.</strong> -er : e, es, e, ons, ez, ent · -ir (finir) : is, is, it, issons, issez, issent · -re : s, s, —, ons, ez, ent. Attention : <em>partir</em> → je pars, nous partons · <em>venir</em> → je viens, nous venons, ils viennent.</p>
-        <p><strong style="color:#f6c563;">Futur simple.</strong> Infinitif + ai, as, a, ons, ez, ont. Tiges spéciales : être → <strong>ser-</strong>, avoir → <strong>aur-</strong>, aller → <strong>ir-</strong>, faire → <strong>fer-</strong>, venir → <strong>viendr-</strong>.</p>
-        <p><strong style="color:#f6c563;">Imparfait.</strong> Tige du « nous » au présent (sans -ons) + ais, ais, ait, ions, iez, aient. Exception : être → <strong>ét-</strong> (j’étais).</p>
+        <p><strong style="color:#f6c563;">Futur simple.</strong> Infinitif + ai, as, a, ons, ez, ont. Les verbes en <strong>-re</strong> perdent leur « e » final (vendre → je vendr<strong>ai</strong>). Tiges spéciales : être → <strong>ser-</strong>, avoir → <strong>aur-</strong>, aller → <strong>ir-</strong>, faire → <strong>fer-</strong>, venir → <strong>viendr-</strong>.</p>
+        <p><strong style="color:#f6c563;">Imparfait.</strong> Tige du « nous » au présent (sans -ons) + ais, ais, ait, ions, iez, aient. Exceptions : être → <strong>ét-</strong> (j’étais) · devant « i », le « e » de mélanger tombe (nous mélan<strong>gions</strong>, pas *mélangeions*).</p>
         <p><strong style="color:#f6c563;">Passé composé.</strong> Avoir ou être au présent + participe passé (-er → -é, finir → fini, attendre → attendu). Avec <strong>être</strong>, le participe s’accorde : aller, arriver, partir, venir → elle est all<strong>ée</strong>, elles sont part<strong>ies</strong>. Et avec <strong>nous (f)</strong> / <strong>vous (f)</strong> : nous sommes all<strong>ées</strong>, vous êtes ven<strong>ues</strong>.</p>
         <p><strong style="color:#f6c563;">Lire la commande.</strong> L’indice de temps dit tout : <em>maintenant</em> → présent · <em>demain</em> → futur · <em>hier, ce matin, l’autre jour</em> → passé composé (une fois, fini !) · <em>autrefois, chaque soir, à cette époque</em> → imparfait (habitude, décor).</p>
       </div>
@@ -5556,8 +5556,8 @@ const TENSE_LABELS = { present: 'Présent', futur: 'Futur simple', imparfait: 'I
 // TIME_CLUES: the clue phrases that tell the student which tense to use (same lists as the original).
 const TIME_CLUES = {
   present: ['Maintenant', 'Aujourd’hui', 'En ce moment', 'Chaque jour'],
-  futur: ['Demain', 'Bientôt', 'La semaine prochaine', 'Ce soir'],
-  imparfait: ['Autrefois', 'Avant', 'Chaque soir', 'À cette époque'],
+  futur: ['Demain', 'Bientôt', 'La semaine prochaine', 'Plus tard'],
+  imparfait: ['Autrefois', 'Jadis', 'Dans le temps', 'À cette époque'],
   passe_compose: ['Hier', 'Ce matin', 'L’autre jour', 'La semaine dernière'],
 };
 // MOYEN_UNLOCKS: on Moyen, tenses unlock by POTIONS SERVED (changed from the original's gold thresholds 40/90/150 — design decision, 2026-12-30: streak bonuses let gold race ahead, so a strong run hit futur after ~3 potions; potions-served gives every student the same practice ramp: présent for the first 4 potions, then futur, imparfait at 8, passé composé at 12).
@@ -5872,6 +5872,7 @@ function buyHint() {
   if (S.screen !== 'playing' || S.paused || S.phase !== 'brew' || S.errors >= RULES.errorsBeforeHint || S.score < RULES.hintCost) return; // only when useful, affordable, and not paused
   S.score -= RULES.hintCost; S.errors = RULES.errorsBeforeHint; S.hintPause = RULES.hintFreezeSec; // pay, reveal, freeze
   if (S.order.tense === 'present' && PRESENT_CUE_VERBS.includes(S.order.verb.infinitive)) S.order.hintText = presentCue(S.order.verb, S.order.pron); // bought présent-irregular hint = the analogy cue, never the answer (panel S1)
+  if (S.order.tense === 'passe_compose' && S.order.verb.auxiliary === 'être' && (S.order.pron.feminine || S.order.pron.plural)) S.order.hintText = 'Passé composé avec « être » : le participe passé s’accorde avec le sujet. Regarde bien qui fait l’action !'; // bought PC-être hint = the rule only — printing « allées » would sell the exact agreement the order tests (live-panel MUST-FIX)
   beep(880, 0.1, 'sine', 0.05);                                                               // a bright little purchase chime
 }
 // buyPatience: spend gold to give the current customer more patience (gold's in-game job #2).
