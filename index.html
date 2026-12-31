@@ -68,12 +68,23 @@
       /* Centred content column, never wider than 640px. */
       main{width:100%; max-width:640px; text-align:center}
       /* Top row holds the theme toggle, pushed to the right. */
-      .topbar{display:flex; justify-content:flex-end; margin-bottom:24px}
+      .topbar{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:24px}
       /* The toggle is a quiet pill button in panel colours. */
       .theme-toggle{
         background:var(--panel); color:var(--ink); border:1px solid var(--panel2);
         border-radius:999px; padding:6px 14px; font:inherit; font-size:.9rem; cursor:pointer;
       }
+      /* The navigation bar: logo home-link, page links, then the theme toggle. */
+      .brand-home{display:inline-flex; text-decoration:none}
+      /* The logo inside the bar: 42px wide, crisp at any size. */
+      .brand-home svg{width:42px; height:auto; display:block}
+      /* The link row: pushes itself to the right, wraps under on narrow screens. */
+      .sitenav{display:flex; flex-wrap:wrap; gap:2px; margin-left:auto}
+      /* One nav link: quiet pill, soft text colour. */
+      .sitenav a{color:var(--muted); text-decoration:none; font-weight:700; font-size:.95rem; padding:8px 11px; border-radius:999px}
+      /* Hover and the current page's link: panel fill, full-strength text. */
+      .sitenav a:hover{background:var(--panel); color:var(--ink)}
+      .sitenav a.current{background:var(--panel); color:var(--ink)}
       /* The wordmark: the name itself is the whole identity (brand kit rule). */
       h1{
         font-family:"Baloo 2",system-ui,sans-serif; font-weight:800;
@@ -109,8 +120,15 @@
   </head>
   <body>
     <main>
-      <!-- Top row: the dark/light toggle lives here. -->
+      <!-- Navigation bar: logo home-link, page links, dark/light toggle. -->
       <div class="topbar">
+        <a class="brand-home" href="./" aria-label="Two Teachers Make — home"><svg viewBox="0 0 240 150" aria-hidden="true" focusable="false"><path fill="#35c4ae" d="M28 42 C58 24 94 28 116 56 L116 116 C94 92 58 86 28 98 Z"/><path fill="#ffc93c" d="M212 42 C182 24 146 28 124 56 L124 116 C146 92 182 86 212 98 Z"/><path fill="var(--spark)" d="M120 2 C123.5 16 129.5 22 143 26 C129.5 30 123.5 36 120 50 C116.5 36 110.5 30 97 26 C110.5 22 116.5 16 120 2 Z"/></svg></a>
+        <nav class="sitenav" aria-label="Site">
+          <a href="games/">Small Games</a>
+          <a href="joueprends/">Joueprends</a>
+          <a href="process/">How We Make Things</a>
+          <a href="about/">Who We Are</a>
+        </nav>
         <button class="theme-toggle" id="themeToggle" type="button">☀ Light mode</button>
       </div>
 
