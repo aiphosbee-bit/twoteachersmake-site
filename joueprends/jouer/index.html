@@ -14,10 +14,15 @@
     <!-- Empty inline icon: stops the browser hunting for /favicon.ico elsewhere. -->
     <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
     <title>Jouer — Joueprends (édition autonome)</title>
+    <meta name="description" content="Joueprends — édition autonome : l'arcade complète en français, gratuite, sans compte. 854 activités, 22 jeux, pour les classes d'immersion de la 6e à la 8e année." />
+    <meta property="og:title" content="Jouer — Joueprends (édition autonome)" />
+    <meta property="og:description" content="Joueprends — édition autonome : l'arcade complète en français, gratuite, sans compte. 854 activités, 22 jeux, pour les classes d'immersion de la 6e à la 8e année." />
+    <meta property="og:type" content="website" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <!-- Rounded display font + readable body font, loaded from Google Fonts. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
     <style>
       /* ===== Palette reprise telle quelle de l'app Joueprends =====
          Each --name line defines one colour, reused everywhere via var(--name). */
@@ -27,7 +32,6 @@
         --panel2:#27335f;    /* bordures et fonds secondaires */
         --ink:#f2f4ff;       /* texte principal, presque blanc */
         --muted:#aab3d6;     /* texte doux pour les lignes secondaires */
-        --teal:#3fd9c0;
         --yellow:#ffd93d;    /* jaune de la marque Joueprends */
       }
       /* Border-box everywhere so padding never widens elements past the screen. */
@@ -51,7 +55,7 @@
         border-bottom:1px solid var(--panel2);
       }
       /* Back link returns to the Joueprends info page. */
-      header a{color:var(--ink); text-decoration:none; font-weight:700; display:inline-flex; align-items:center; gap:.25em; min-height:36px; min-width:24px}
+      header a{color:var(--ink); text-decoration:none; font-weight:700; min-width:24px; min-height:24px; display:inline-flex; align-items:center}
       header a .jp{color:var(--yellow)}
       /* Lien maison Two Teachers Make : le petit logo-livre, à droite, ramène à l'accueil du site. */
       .ttm-home svg{ width:34px; height:auto; display:block; }
@@ -61,11 +65,17 @@
       iframe{
         flex:1; width:100%; border:0; display:block; background:var(--bg);
       }
-      /* Direct play link stays visible above the frame, including if it is blocked. */
+      /* Direct-play fallback remains visible above the frame, including when blocked. */
       .fallback{margin:0; flex:none; padding:8px 16px; color:var(--muted); font-size:.9rem; text-align:center}
       .fallback a{color:var(--muted); display:inline-flex; align-items:center; min-height:24px; min-width:24px}
-      a:focus-visible{outline:3px solid var(--teal); outline-offset:3px}
-      main{display:flex; flex:1; min-height:0; flex-direction:column}
+      /* Main wraps the context line, the frame and the fallback; it stretches
+         so the frame keeps filling the space under the bar. */
+      main{flex:1; display:flex; flex-direction:column; min-height:0}
+      /* Screen-reader-only heading: the page announces itself without
+         changing the slim visual design. */
+      .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+      /* One quiet context line for visitors arriving from a shared link. */
+      .ctx{margin:0; padding:8px 16px 0; color:var(--muted); font-size:.9rem; text-align:center}
     </style>
   </head>
   <body>
@@ -76,10 +86,12 @@
       <a href="../">← <span class="jp">Joueprends</span></a>
       <span>Édition autonome</span>
       <!-- Logo Two Teachers Make : ramène à la page d'accueil du site (../../). -->
-      <a class="ttm-home" href="../../" title="Two Teachers Make — retour à l'accueil" aria-label="Two Teachers Make — retour à l'accueil"><svg viewBox="0 0 240 150" aria-hidden="true" focusable="false"><path fill="#35c4ae" d="M28 42 C58 24 94 28 116 56 L116 116 C94 92 58 86 28 98 Z"/><path fill="#ffc93c" d="M212 42 C182 24 146 28 124 56 L124 116 C146 92 182 86 212 98 Z"/><path fill="#fdf6e0" d="M120 2 C123.5 16 129.5 22 143 26 C129.5 30 123.5 36 120 50 C116.5 36 110.5 30 97 26 C110.5 22 116.5 16 120 2 Z"/></svg></a>
+      <a class="ttm-home" href="../../" title="Two Teachers Make — retour à l'accueil" aria-label="Two Teachers Make — retour à l'accueil"><svg viewBox="0 0 252 150" aria-hidden="true" focusable="false"><path fill="#35c4ae" d="M0 52 C24 40 44 38 62 40 C88 44 108 54 120 66 L120 150 C96 132 48 118 0 126 Z"/><path fill="#ffc93c" d="M252 52 C228 40 208 38 190 40 C164 44 144 54 132 66 L132 150 C156 132 204 118 252 126 Z"/><path fill="#fdf6e0" d="M126 0 C133 20 140 24 152 29 C140 34 133 38 126 58 C119 38 112 34 100 29 C112 24 119 20 126 0 Z"/></svg></a>
     </header>
-
     <main>
+      <h1 class="sr-only">Joueprends — édition autonome</h1>
+      <p class="ctx">Joueprends (édition autonome) — gratuit, aucun compte. Démo hébergée par Two Teachers Make : utilisez des prénoms fictifs.</p>
+
     <!-- If a browser ever blocks the frame, this link opens the game directly. -->
     <p class="fallback">Le jeu ne s'affiche pas ? <a href="https://script.google.com/macros/s/AKfycbwGMne8VLTAdHQx1E_LDBkKX3xtCpfRFlGHoC7gi7C-Qm6Da2Th-JafVcX_wP_CaarqQA/exec">Ouvrir le jeu directement</a>.</p>
 
@@ -90,8 +102,9 @@
       src="https://script.google.com/macros/s/AKfycbwGMne8VLTAdHQx1E_LDBkKX3xtCpfRFlGHoC7gi7C-Qm6Da2Th-JafVcX_wP_CaarqQA/exec"
       title="Joueprends — édition autonome"
       allowfullscreen
+      referrerpolicy="strict-origin-when-cross-origin"
     ></iframe>
-    </main>
 
+    </main>
   </body>
 </html>
