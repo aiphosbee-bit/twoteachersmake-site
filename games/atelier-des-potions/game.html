@@ -5516,14 +5516,14 @@ const CLAUSE_FIXES = {
 for (const v of DATA.verbs) { if (CLAUSE_FIXES[v.infinitive]) { v.clauseSg = CLAUSE_FIXES[v.infinitive]; v.clausePl = CLAUSE_FIXES[v.infinitive]; } }
 // DIFFICULTIES: the original's three levels (durations in seconds, patience multipliers).
 const DIFFICULTIES = {
-  facile: { label: 'Facile', duration: 300, patienceMult: 1.6 },     // 5 min (uniform timers — Sophia's call 2026-12-30: a bell-ringer fits every level), présent -er only, very patient
+  facile: { label: 'Facile', duration: 300, patienceMult: 1.6 },     // 5 min (uniform timers — design call 2026-12-30: a bell-ringer fits every level), présent -er only, very patient
   moyen: { label: 'Moyen', duration: 300, patienceMult: 1.0 },       // 5 min, tenses unlock by potions served
   difficile: { label: 'Difficile', duration: 300, patienceMult: 0.5 }, // 5 min (uniform), all tenses, look-alike jar
 };
 // RULES: scoring and timing constants from the original config.
 const RULES = { potionsPerTier: 5, gold: [10, 15, 20], streakBonus: 25, streakEvery: 3, patienceBase: 30, patienceMin: 18, wrongJarSec: 3, wrongBottleSec: 5, specialChance: 0.28, specialPatienceMult: 1.45, errorsBeforeHint: 2, hintCost: 30, patienceCost: 50, patienceBuySec: 15, hintFreezeSec: 6 };
 // RANKS: the lifetime Trésor (all the gold a player has ever banked) earns workshop ranks — gold's long-term purpose, kept across games on this device.
-const RANKS = [ { min: 0, name: 'Apprenti·e' }, { min: 1500, name: 'Compagnon' }, { min: 4000, name: 'Alchimiste' }, { min: 8000, name: 'Maître alchimiste' } ]; // thresholds recalibrated 2026-12-30 against a simulated strong game (~1 135 or): Compagnon ≈ 2 strong games, Maître ≈ 7 — a chase, not a weekend (Sophia-panel S2)
+const RANKS = [ { min: 0, name: 'Apprenti·e' }, { min: 1500, name: 'Compagnon' }, { min: 4000, name: 'Alchimiste' }, { min: 8000, name: 'Maître alchimiste' } ]; // thresholds recalibrated 2026-12-30 against a simulated strong game (~1 135 or): Compagnon ≈ 2 strong games, Maître ≈ 7 — a chase, not a weekend (panel S2)
 // rankFor: the rank a lifetime treasure total has earned.
 function rankFor(treasure) { let r = RANKS[0].name; for (const k of RANKS) if (treasure >= k.min) r = k.name; return r; } // highest rank whose threshold is met
 // TENSE_LABELS: display names for the four tenses.
@@ -5535,7 +5535,7 @@ const TIME_CLUES = {
   imparfait: ['Autrefois', 'Avant', 'Chaque soir', 'À cette époque'],
   passe_compose: ['Hier', 'Ce matin', 'L’autre jour', 'La semaine dernière'],
 };
-// MOYEN_UNLOCKS: on Moyen, tenses unlock by POTIONS SERVED (changed from the original's gold thresholds 40/90/150 — Sophia's call via Musie's recommendation, 2026-12-30: streak bonuses let gold race ahead, so a strong run hit futur after ~3 potions; potions-served gives every student the same practice ramp: présent for the first 4 potions, then futur, imparfait at 8, passé composé at 12).
+// MOYEN_UNLOCKS: on Moyen, tenses unlock by POTIONS SERVED (changed from the original's gold thresholds 40/90/150 — design decision, 2026-12-30: streak bonuses let gold race ahead, so a strong run hit futur after ~3 potions; potions-served gives every student the same practice ramp: présent for the first 4 potions, then futur, imparfait at 8, passé composé at 12).
 const MOYEN_UNLOCKS = [ { min: 0, tense: 'present' }, { min: 4, tense: 'futur' }, { min: 8, tense: 'imparfait' }, { min: 12, tense: 'passe_compose' } ];
 // PRONOUNS: the ten subject displays, mapped to the six conjugation keys, with gender/number for passé composé agreement.
 const PRONOUNS = [
@@ -5619,7 +5619,7 @@ function distractorsMoyen(answer, verb, tense, pron) {
   if (tense === 'present') { for (const t of shuffle(verb.traps[pron.key] || [])) add(t); for (const f of shuffle(Object.values(verb.forms))) add(f); } // traps first, then forms
   else if (tense === 'futur') { for (const f of shuffle(Object.values(verb.futur))) add(f); add(verb.forms[pron.key]); } // same-tense forms, then présent trap
   else if (tense === 'imparfait') { for (const f of shuffle(Object.values(verb.imparfait))) add(f); add(verb.forms[pron.key]); } // same-tense forms, then présent trap
-  else { if (pron.feminine && verb.auxiliary === 'être') { const masc = PRONOUNS.find(p => p.key === pron.key && p.plural === pron.plural && !p.feminine); if (masc) add(conjugate(verb, 'passe_compose', masc)); } // feminine être order: the head-on masculine form (« sommes allés » vs « sommes allées ») is GUARANTEED as a trap, not left to chance (Sophia, 2026-12-30)
+  else { if (pron.feminine && verb.auxiliary === 'être') { const masc = PRONOUNS.find(p => p.key === pron.key && p.plural === pron.plural && !p.feminine); if (masc) add(conjugate(verb, 'passe_compose', masc)); } // feminine être order: the head-on masculine form (« sommes allés » vs « sommes allées ») is GUARANTEED as a trap, not left to chance (2026-12-30)
     for (const op of shuffle(PRONOUNS.filter(p => p.display !== pron.display))) { add(conjugate(verb, 'passe_compose', op)); if (chosen.length >= 2) break; } } // PC: other subjects BY DISPLAY (not key) so elle gets il's un-agreed form as a trap — matches the fixed conjugations.ts
   for (const f of shuffle(Object.values(verb.forms))) add(f);                       // fallback: any other form
   while (chosen.length < 2) chosen.push(answer + 's');                              // last-resort filler
@@ -5846,7 +5846,7 @@ function presentCue(verb, pron) {
 function buyHint() {
   if (S.screen !== 'playing' || S.paused || S.phase !== 'brew' || S.errors >= RULES.errorsBeforeHint || S.score < RULES.hintCost) return; // only when useful, affordable, and not paused
   S.score -= RULES.hintCost; S.errors = RULES.errorsBeforeHint; S.hintPause = RULES.hintFreezeSec; // pay, reveal, freeze
-  if (S.order.tense === 'present' && PRESENT_CUE_VERBS.includes(S.order.verb.infinitive)) S.order.hintText = presentCue(S.order.verb, S.order.pron); // bought présent-irregular hint = the analogy cue, never the answer (Sophia-panel S1)
+  if (S.order.tense === 'present' && PRESENT_CUE_VERBS.includes(S.order.verb.infinitive)) S.order.hintText = presentCue(S.order.verb, S.order.pron); // bought présent-irregular hint = the analogy cue, never the answer (panel S1)
   beep(880, 0.1, 'sine', 0.05);                                                               // a bright little purchase chime
 }
 // buyPatience: spend gold to give the current customer more patience (gold's in-game job #2).
