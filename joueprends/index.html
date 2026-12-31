@@ -1,0 +1,521 @@
+<!doctype html>
+<!-- Joueprends — page d'accueil publique. Une seule page, aucun serveur :
+     tout le style est dans <style> et le petit script est à la fin du body. -->
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Rend la page à la bonne échelle sur téléphone et tient compte des zones sûres. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- L'app Joueprends est sombre (fond marine) : la page d'accueil reprend ce thème. -->
+    <meta name="color-scheme" content="dark" />
+    <!-- Icône vide en ligne : empêche le navigateur de chercher /favicon.ico ailleurs. -->
+    <link rel="icon" href="data:," />
+    <title>Joueprends — Apprendre en jouant</title>
+    <!-- Police arrondie de l'app (Baloo 2), chargée depuis Google Fonts. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+    <style>
+      /* ===== Palette reprise telle quelle de l'app Joueprends =====
+         Chaque ligne --nom définit une couleur réutilisée partout via var(--nom). */
+      :root{
+        --bg:#141b34;        /* fond marine profond de l'app */
+        --panel:#1e2749;     /* fond des cartes */
+        --panel2:#27335f;    /* bordures et fonds secondaires */
+        --ink:#f4f6ff;       /* texte principal, presque blanc */
+        --muted:#a7b0d8;     /* texte secondaire, lavande pâle */
+        --coral:#ff6b6b;     /* accent corail */
+        --yellow:#ffd93d;    /* accent jaune (le J du logo) */
+        --teal:#3fd9c0;      /* accent sarcelle (le p du logo) */
+        --violet:#8b7ff0;    /* accent violet */
+        --good:#43d17c;      /* vert « bonne réponse » */
+        --kofi:#72a4f2;      /* bleu officiel du bouton Ko-fi */
+        --radius:18px;       /* coins arrondis, comme les cartes de l'app */
+      }
+      /* Boîtes prévisibles : le padding compte dans la largeur. */
+      *{ box-sizing:border-box; }
+      /* Défilement doux quand on clique un lien d'ancre du menu. */
+      html{ scroll-behavior:smooth; }
+      /* Corps de page : fond marine, texte clair, police arrondie de l'app. */
+      body{
+        margin:0;
+        background:var(--bg);
+        color:var(--ink);
+        font-family:"Baloo 2","Segoe UI Rounded",system-ui,sans-serif;
+        line-height:1.55;
+        /* La barre du bas du téléphone ne doit jamais cacher la fin de la page. */
+        padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      /* Les paragraphes longs se lisent mieux dans la police texte que dans la police de titres. */
+      p, li{ font-family:"Nunito","Segoe UI",system-ui,sans-serif; }
+      /* Règle maison de l'app : le texte enrobe toujours, aucun débordement. */
+      h1,h2,h3,h4,p,li,a,button{ overflow-wrap:break-word; }
+      /* Images fluides : jamais plus larges que leur conteneur. */
+      img{ max-width:100%; height:auto; display:block; }
+      /* Conteneur centré, largeur de lecture confortable. */
+      .wrap{ max-width:1080px; margin:0 auto; padding:0 20px; }
+
+      /* ===== Barre du haut, comme l'en-tête de l'app ===== */
+      header{
+        position:sticky; top:0; z-index:10;
+        background:var(--panel);
+        border-bottom:3px solid var(--panel2);
+      }
+      /* Ligne flexible : logo à gauche, menu à droite, retour à la ligne si besoin. */
+      /* Note : seulement le haut/bas ici — le padding latéral vient de .wrap,
+         sinon cette règle l'écraserait et le logo toucherait le bord du téléphone. */
+      .bar{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding-top:10px; padding-bottom:10px; }
+      /* Le mot-symbole : J jaune et p sarcelle, comme dans l'app. */
+      .logo{ font-size:28px; font-weight:800; letter-spacing:.5px; line-height:1; }
+      .logo .j{ color:var(--yellow); }
+      .logo .p{ color:var(--teal); }
+      /* Slogan en italique à côté du logo. */
+      .tagline{ color:var(--muted); font-size:14px; font-style:italic; font-family:"Nunito",system-ui,sans-serif; }
+      /* Pousse le menu complètement à droite. */
+      .spacer{ flex:1; }
+      /* Liens du menu : assez grands pour être touchés au doigt (36 px et plus). */
+      nav a{
+        color:var(--ink); text-decoration:none; font-weight:700; font-size:15px;
+        padding:9px 13px; border-radius:999px; display:inline-block; min-height:36px;
+      }
+      nav a:hover{ background:var(--panel2); }
+
+      /* ===== Boutons en pilule, comme les .btn de l'app ===== */
+      .btn{
+        display:inline-flex; align-items:center; gap:9px;
+        border:none; border-radius:999px; padding:12px 24px;
+        font-family:inherit; font-size:17px; font-weight:700;
+        cursor:pointer; text-decoration:none; min-height:48px;
+        background:var(--panel2); color:var(--ink);
+        transition:transform .06s, filter .15s;
+      }
+      .btn:hover{ filter:brightness(1.2); }
+      .btn:active{ transform:scale(.97); }
+      /* Bouton principal rouge de l'app (le « Commencer »). */
+      .btn.primary{ background:#d63d3d; color:#fff; }
+      /* Variantes de couleur de l'app. */
+      .btn.yellow{ background:var(--yellow); color:#3a2c00; }
+      .btn.teal{ background:var(--teal); color:#04352c; }
+      /* Bouton Ko-fi : un simple lien stylé (JAMAIS le script Widget_2 de Ko-fi,
+         qui utilise document.write et efface la page). Bleu officiel #72a4f2. */
+      .btn.kofi{ background:var(--kofi); color:#0b1e42; }
+      /* Petite tasse Ko-fi à l'intérieur du bouton. */
+      .btn.kofi img{ width:26px; height:21px; }
+
+      /* ===== Section héros ===== */
+      .hero{ padding:52px 0 40px; text-align:center; }
+      /* Grand mot-symbole du héros. */
+      .hero .biglogo{ font-size:clamp(52px,11vw,96px); font-weight:800; letter-spacing:.5px; line-height:1.02; }
+      .hero .biglogo .j{ color:var(--yellow); }
+      .hero .biglogo .p{ color:var(--teal); }
+      /* Phrase d'accroche sous le logo. */
+      .hero .lede{ font-size:clamp(19px,3.4vw,25px); font-weight:600; max-width:720px; margin:16px auto 6px; }
+      /* La même idée en anglais, plus discrète (le public visé est bilingue). */
+      .hero .lede-en{ color:var(--muted); font-size:16px; max-width:640px; margin:0 auto; }
+      /* Rangée des boutons du héros. */
+      .hero .cta{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:26px; }
+      /* Rangée de pastilles de faits (854 activités, 22 jeux…). */
+      .stats{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:30px; }
+      /* Pastille : fond de carte, bordure, texte gras — les .chip de l'app. */
+      .stat{
+        background:var(--panel); border:2px solid var(--panel2); border-radius:999px;
+        padding:8px 18px; font-weight:700; font-size:16px;
+      }
+      .stat b{ color:var(--yellow); }
+      .stat:nth-child(2) b{ color:var(--teal); }
+      .stat:nth-child(3) b{ color:var(--coral); }
+      .stat:nth-child(4) b{ color:var(--violet); }
+
+      /* ===== Sections générales ===== */
+      section{ padding:44px 0 8px; }
+      /* Titre de section, gros et arrondi. */
+      h2{ font-size:clamp(28px,5vw,38px); font-weight:800; margin:0 0 6px; line-height:1.15; }
+      /* Petit surtitre coloré au-dessus des titres de section. */
+      .over{ font-weight:800; font-size:14px; letter-spacing:.12em; text-transform:uppercase; margin:0 0 6px; }
+      .over.coral{ color:var(--coral); } .over.teal{ color:var(--teal); }
+      .over.yellow{ color:var(--yellow); } .over.violet{ color:var(--violet); }
+      /* Phrase d'introduction d'une section. */
+      .intro{ color:var(--muted); font-size:17px; max-width:760px; margin:0 0 22px; }
+      .intro b{ color:var(--ink); }
+
+      /* Grille de cartes qui s'adapte : colonnes automatiques, empilées sur téléphone. */
+      .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:14px; }
+      .grid.two{ grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); }
+      /* Carte : même recette que les .card de l'app. */
+      .card{
+        background:var(--panel); border:2px solid var(--panel2); border-radius:var(--radius);
+        padding:18px; display:flex; flex-direction:column; gap:8px;
+      }
+      .card h3{ font-size:20px; margin:0; line-height:1.25; }
+      .card h4{ font-size:18px; margin:0; }
+      .card p{ color:var(--muted); font-size:15px; margin:0; }
+      .card p b{ color:var(--ink); }
+      /* Pastille colorée en haut des cartes « matières ». */
+      .dot{ width:14px; height:14px; border-radius:50%; }
+
+      /* Mise en page deux colonnes (texte + image) qui s'empile sur petit écran. */
+      .split{ display:grid; grid-template-columns:1.15fr .85fr; gap:26px; align-items:center; }
+      @media (max-width:760px){ .split{ grid-template-columns:1fr; } }
+      /* Image présentée comme une carte de l'app. */
+      .framed{ border:2px solid var(--panel2); border-radius:var(--radius); overflow:hidden; background:var(--panel); }
+      .framed figcaption{ padding:10px 14px; color:var(--muted); font-size:14px; font-family:"Nunito",system-ui,sans-serif; }
+
+      /* Liste de modes de jeu en pastilles. */
+      .modes{ display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 4px; }
+      .mode{
+        background:var(--panel); border:2px solid var(--panel2); border-radius:999px;
+        padding:7px 15px; font-weight:700; font-size:15px;
+      }
+      /* Zone du jeu « Surprends-moi » : affiche le mode tiré au hasard. */
+      .surprise{
+        margin-top:18px; background:var(--panel); border:2px solid var(--panel2);
+        border-radius:var(--radius); padding:18px; display:flex; gap:14px; align-items:center; flex-wrap:wrap;
+      }
+      .surprise .pick{ font-size:20px; font-weight:800; color:var(--yellow); }
+
+      /* Listes à puces dans les cartes des versions. */
+      .card ul{ margin:4px 0 0; padding-left:20px; color:var(--muted); font-size:15px; }
+      .card li{ margin-bottom:5px; }
+      .card li b{ color:var(--ink); }
+      /* Étiquette de prix sur les cartes des versions. */
+      .price{ font-size:22px; font-weight:800; }
+      .price.free{ color:var(--good); }
+      .price.pwyw{ color:var(--yellow); }
+      /* Bouton pleine largeur au bas d'une carte de version. */
+      .card .foot{ margin-top:auto; padding-top:12px; }
+      .card .foot .btn{ width:100%; justify-content:center; }
+
+      /* ===== Déclaration de transparence ===== */
+      /* Grand panneau qui contient le texte complet, en colonne de lecture. */
+      .statement{
+        background:var(--panel); border:2px solid var(--panel2); border-radius:var(--radius);
+        padding:clamp(20px,4vw,40px); max-width:820px;
+      }
+      .statement h3{ font-size:23px; margin:26px 0 8px; }
+      .statement h3:first-child{ margin-top:0; }
+      .statement p{ color:#dfe4ff; font-size:16.5px; margin:0 0 14px; }
+      .statement ul{ color:#dfe4ff; font-size:16.5px; margin:0 0 14px; padding-left:22px; font-family:"Nunito",system-ui,sans-serif; }
+      .statement li{ margin-bottom:8px; }
+      /* La phrase-clé de la déclaration, mise en évidence. */
+      .statement .keyline{ font-size:19px; font-weight:800; color:var(--yellow); font-family:"Baloo 2",sans-serif; }
+      /* Signature en bas de la déclaration. */
+      .sign{ color:var(--muted); font-style:italic; margin-top:20px; }
+      /* Encadré du résumé en français. */
+      .resume{
+        margin-top:22px; border:2px dashed var(--panel2); border-radius:var(--radius); padding:18px 20px;
+      }
+      .resume h3{ margin-top:0; }
+
+      /* ===== Pied de page ===== */
+      footer{
+        margin-top:56px; background:var(--panel); border-top:3px solid var(--panel2);
+        padding:28px 0 34px;
+      }
+      .foot-flex{ display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+      footer p{ color:var(--muted); font-size:14.5px; margin:6px 0 0; max-width:640px; }
+      /* Accessibilité : anneau visible quand on navigue au clavier. */
+      a:focus-visible, button:focus-visible{ outline:3px solid var(--teal); outline-offset:2px; }
+      /* Respecte les personnes qui préfèrent moins d'animation. */
+      @media (prefers-reduced-motion: reduce){
+        html{ scroll-behavior:auto; }
+        .btn{ transition:none; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ===== En-tête : logo + menu, comme dans l'app ===== -->
+    <header>
+      <div class="wrap bar">
+        <!-- Mot-symbole : le J est jaune et le p est sarcelle, comme dans l'app. -->
+        <span class="logo"><span class="j">J</span>oue<span class="p">p</span>rends</span>
+        <span class="tagline">Apprendre en jouant</span>
+        <span class="spacer"></span>
+        <!-- Menu d'ancres : chaque lien fait défiler la page jusqu'à sa section. -->
+        <nav>
+          <a href="#cest-quoi">C'est quoi?</a>
+          <a href="#jeux">Les jeux</a>
+          <a href="#versions">Les versions</a>
+          <a href="#transparence">Transparence</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- ===== Héros : le nom, l'idée, le bouton pour jouer ===== -->
+      <div class="hero">
+        <div class="biglogo"><span class="j">J</span>oue<span class="p">p</span>rends</div>
+        <p class="lede">Une arcade de jeux courts en français pour les classes d'immersion française — 6<sup>e</sup>, 7<sup>e</sup> et 8<sup>e</sup> année, alignée sur le programme de la Colombie-Britannique.</p>
+        <p class="lede-en">A French-language game arcade for French Immersion classrooms, grades 6 to 8, aligned with the BC curriculum.</p>
+        <div class="cta">
+          <!-- Bouton principal : ouvre l'app réelle dans un NOUVEL onglet.
+               (L'app n'est jamais intégrée en iframe dans cette page.) -->
+          <a class="btn primary" href="https://script.google.com/macros/s/AKfycbwGMne8VLTAdHQx1E_LDBkKX3xtCpfRFlGHoC7gi7C-Qm6Da2Th-JafVcX_wP_CaarqQA/exec" target="_blank" rel="noopener">▶ Ouvrir et jouer</a>
+          <!-- Bouton secondaire : fait défiler jusqu'aux deux versions. -->
+          <a class="btn yellow" href="#versions">Voir les versions</a>
+        </div>
+        <!-- Quatre faits en pastilles, chiffres tirés de la bibliothèque réelle. -->
+        <div class="stats">
+          <span class="stat"><b>854</b> activités</span>
+          <span class="stat"><b>22</b> façons de jouer</span>
+          <span class="stat"><b>9</b> matières</span>
+          <span class="stat"><b>0</b> publicité</span>
+        </div>
+      </div>
+
+      <!-- ===== C'est quoi, Joueprends? ===== -->
+      <section id="cest-quoi">
+        <p class="over coral">C'est quoi?</p>
+        <h2>What is Joueprends?</h2>
+        <p class="intro">Joueprends — <b>« jouer » + « apprendre »</b> — est une bibliothèque de jeux de pratique en français, conçue par une enseignante d'immersion française de la Colombie-Britannique pour sa propre classe. L'enseignante choisit une activité; les élèves la pratiquent dans le jeu de leur choix. <b>Aucun compte élève sur un serveur externe, aucune publicité, aucun achat intégré.</b></p>
+        <!-- Texte à gauche, image de la bibliothèque à droite. -->
+        <div class="split">
+          <div>
+            <!-- Six cartes qui expliquent le fonctionnement, une idée par carte. -->
+            <div class="grid">
+              <div class="card">
+                <h4>🎯 La réponse, c'est le geste</h4>
+                <p>Honnêtement : plusieurs jeux sont, au fond, des choix de réponses — mais <b>le choix est le geste</b> : éclater la bulle, attraper le mot qui tombe, choisir le bon ingrédient de potion. Et d'autres jeux font <b>écrire la réponse au complet</b>, accents compris.</p>
+              </div>
+              <div class="card">
+                <h4>📚 Aligné sur le programme de la C.-B.</h4>
+                <p>Les activités suivent le <b>programme d'études de la Colombie-Britannique</b> : en sciences, chaque série est organisée par grande idée officielle, avec le contenu et les compétences du programme.</p>
+              </div>
+              <div class="card">
+                <h4>✏️ Les accents comptent</h4>
+                <p>En mode écriture, les accents sont <b>corrigés strictement</b> — é, è, ç, circonflexes — et le <b>français canadien n'est jamais compté comme une erreur</b>.</p>
+              </div>
+              <div class="card">
+                <h4>🔊 Lecture à voix haute</h4>
+                <p>Presque tout peut être <b>écouté</b> : la question est lue à voix haute, sauf quand écouter donnerait la réponse (comme en orthographe, où c'est la phrase complète qui devient une dictée).</p>
+              </div>
+              <div class="card">
+                <h4>📖 Une mini-leçon avec chaque activité</h4>
+                <p>Chaque série commence par une <b>courte leçon</b> qui explique la notion avant de jouer — la pratique vient après l'enseignement, pas à sa place.</p>
+              </div>
+              <div class="card">
+                <h4>🔒 Les données restent chez vous</h4>
+                <p>Joueprends fonctionne <b>dans votre propre compte Google</b>. Les noms et les résultats de vos élèves restent dans votre feuille de calcul, sous votre contrôle. Rien n'est envoyé à l'extérieur, rien n'est vendu.</p>
+              </div>
+            </div>
+          </div>
+          <!-- Image de marque : les 854 activités et leurs matières. -->
+          <figure class="framed" style="margin:0;">
+            <img src="assets/packs-854.png" alt="Illustration : 854 activités en français, entourées des icônes des matières — lecture, calcul, sciences, géographie, arts, santé, éducation physique, technologie et communication." />
+            <figcaption>854 activités prêtes à jouer, dans 9 matières — aucune préparation requise pour l'enseignante ou l'enseignant.</figcaption>
+          </figure>
+        </div>
+
+        <!-- Les neuf matières, une tuile par matière comme sur l'accueil de l'app. -->
+        <h3 style="font-size:23px; margin:30px 0 12px;">Les matières</h3>
+        <div class="grid">
+          <div class="card"><span class="dot" style="background:var(--coral);"></span><h4>Français</h4><p>Verbes, accords, orthographe, pronoms, pièges de l'anglais et vocabulaire.</p></div>
+          <div class="card"><span class="dot" style="background:var(--yellow);"></span><h4>Maths</h4><p>Calcul mental, géométrie, mesure et données, vocabulaire mathématique.</p></div>
+          <div class="card"><span class="dot" style="background:var(--teal);"></span><h4>Sciences</h4><p>Les grandes idées officielles de la C.-B., par année, plus la démarche scientifique.</p></div>
+          <div class="card"><span class="dot" style="background:var(--violet);"></span><h4>Sciences humaines</h4><p>Histoire, géographie, peuples autochtones (faits et vocabulaire), gouvernement, diversité culturelle.</p></div>
+          <div class="card"><span class="dot" style="background:var(--coral);"></span><h4>Arts</h4><p>Arts visuels, arts physiques et musique.</p></div>
+          <div class="card"><span class="dot" style="background:var(--yellow);"></span><h4>Santé</h4><p>Le corps, la vie sociale, les carrières et la santé mentale.</p></div>
+          <div class="card"><span class="dot" style="background:var(--teal);"></span><h4>ÉPS</h4><p>Sports d'équipe et de raquette, activités d'eau et d'hiver, athlétisme et plein air.</p></div>
+          <div class="card"><span class="dot" style="background:var(--violet);"></span><h4>ADST</h4><p>Technologie, design et entrepreneuriat.</p></div>
+          <!-- Neuvième matière : la série « Comment dit-on…? », sa propre tuile comme dans l'app. -->
+          <div class="card"><span class="dot" style="background:var(--coral);"></span><h4>Comment dit-on…?</h4><p>De l'anglais au français : le vocabulaire et les expressions du quotidien, à traduire mot à mot.</p></div>
+        </div>
+      </section>
+
+      <!-- ===== Les jeux : 22 façons de jouer ===== -->
+      <section id="jeux">
+        <p class="over teal">Les jeux</p>
+        <h2>22 façons de jouer</h2>
+        <p class="intro">Les mêmes activités se pratiquent dans <b>22 jeux différents</b> : les moteurs de jeu sont interchangeables, alors n'importe quelle série peut se jouer dans n'importe quel mode. L'élève choisit son jeu; la matière, elle, ne change pas.</p>
+        <div class="split">
+          <!-- Image de marque : les 22 façons de jouer. -->
+          <figure class="framed" style="margin:0;">
+            <img src="assets/modes-22.png" alt="Illustration sur fond marine : « 22 façons de jouer », entourée d'icônes de jeux — cartes, bulles, café, mots croisés, cible, fusée et drapeau de course." />
+            <figcaption>Des jeux de pratique et des jeux d'arcade, tous branchés sur les mêmes activités.</figcaption>
+          </figure>
+          <div>
+            <h3 style="font-size:20px; margin:0 0 4px;">Pratique</h3>
+            <!-- Pastilles des modes de pratique. -->
+            <div class="modes">
+              <span class="mode">Choix éclair</span><span class="mode">Écrire</span><span class="mode">La course</span><span class="mode">Tableau de conjugaison</span><span class="mode">Écouter</span><span class="mode">Paires</span><span class="mode">Construis la phrase</span><span class="mode">Paires chrono</span><span class="mode">Mémoire</span><span class="mode">Course de voitures</span>
+            </div>
+            <h3 style="font-size:20px; margin:14px 0 4px;">Arcade</h3>
+            <!-- Pastilles des modes d'arcade. -->
+            <div class="modes">
+              <span class="mode">Envahisseurs</span><span class="mode">Astéroïdes</span><span class="mode">Super Saut</span><span class="mode">Pac-Vue</span><span class="mode">Avion</span><span class="mode">Tape-la-taupe</span><span class="mode">Anagramme</span><span class="mode">Mots croisés</span><span class="mode">Ascension</span><span class="mode">Le petit café</span><span class="mode">Bulles potions</span><span class="mode">Le jardin des mots</span>
+            </div>
+            <!-- Petit jeu dans la page : le bouton tire un mode au hasard, comme « Surprends-moi! » dans l'app. -->
+            <div class="surprise">
+              <button class="btn teal" id="surpriseBtn" type="button">🎲 Surprends-moi!</button>
+              <span class="pick" id="surprisePick">Quel jeu aujourd'hui?</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Les deux versions ===== -->
+      <section id="versions">
+        <p class="over yellow">Les versions</p>
+        <h2>Gratuit pour toujours, ou prix libre</h2>
+        <p class="intro">Le principe directeur : <b>ne jamais nuire à l'apprentissage</b>. L'élève ne paie jamais; il n'y a ni mur payant, ni publicité, ni abonnement qui expire devant une classe. Les deux versions roulent entièrement dans votre propre compte Google.</p>
+        <div class="grid two">
+          <!-- Carte de la version autonome (gratuite). -->
+          <div class="card">
+            <h3>Version autonome</h3>
+            <p class="price free">Gratuite — pour toujours</p>
+            <p>Toute la bibliothèque — les 854 activités et les 22 jeux — dans un seul fichier qui s'installe dans votre compte Google. Aucun compte élève, presque aucune installation.</p>
+            <ul>
+              <li><b>Toute la bibliothèque</b>, toutes les matières, 6<sup>e</sup> à 8<sup>e</sup> année</li>
+              <li><b>Aucun compte</b> pour les élèves</li>
+              <li>Résultats simples : les <b>3 meilleurs scores</b> par activité et par jeu</li>
+              <li>Fonctionne même sur les <b>Chromebooks lents</b></li>
+            </ul>
+            <div class="foot">
+              <!-- Le même bouton que dans le héros : l'app réelle, nouvel onglet. -->
+              <a class="btn primary" href="https://script.google.com/macros/s/AKfycbwGMne8VLTAdHQx1E_LDBkKX3xtCpfRFlGHoC7gi7C-Qm6Da2Th-JafVcX_wP_CaarqQA/exec" target="_blank" rel="noopener">▶ Ouvrir et jouer</a>
+            </div>
+          </div>
+          <!-- Carte de la version connectée (prix libre). -->
+          <div class="card">
+            <h3>Version connectée</h3>
+            <p class="price pwyw">Prix libre — y compris zéro</p>
+            <p>Tout ce que la version autonome offre, plus la couche « classe » qu'un seul fichier ne peut pas faire. Environ quinze minutes d'installation, guide à l'appui.</p>
+            <ul>
+              <li><b>Connexion sans courriel ni vrai mot de passe</b> : l'élève choisit son groupe et son prénom, puis touche un mot de passe-image de 4 émojis</li>
+              <li><b>Résultats par élève</b> : voyez qui a pratiqué quoi</li>
+              <li><b>Tableau de bord</b> : groupes, liste d'élèves, cartes de connexion imprimables, records de la classe</li>
+              <li><b>Créateur d'activités</b> : vos propres séries de vocabulaire, de verbes ou d'habiletés, visibles par vos élèves automatiquement</li>
+              <li><b>Devoirs</b> : assignez une activité à un groupe, avec une date limite</li>
+              <li><b>Favoris qui suivent l'élève</b> d'un Chromebook à l'autre</li>
+            </ul>
+            <div class="foot">
+              <!-- La version connectée s'obtient par la page Gumroad de Two Teachers Make (lien à venir à l'ouverture de la boutique). -->
+              <a class="btn yellow" href="#transparence">Lire la déclaration de transparence</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Zone de soutien : le bouton Ko-fi vit ici, loin des boutons que les élèves touchent. -->
+        <div class="card" style="margin-top:14px;">
+          <h3>☕ Soutenir Joueprends</h3>
+          <p>La version autonome est gratuite pour toujours et la version connectée est à prix libre, y compris zéro — le but a toujours été la classe, pas le passage à la caisse. Si Joueprends aide vos élèves et que vous voulez encourager la création de nouvelles activités, les pourboires Ko-fi sont bienvenus, jamais requis.</p>
+          <div style="margin-top:6px;">
+            <!-- Bouton Ko-fi = un simple lien stylé avec la petite tasse.
+                 On n'utilise PAS le script Widget_2 de Ko-fi : il écrit dans la
+                 page avec document.write et efface tout quand il arrive après
+                 le chargement. Un lien ordinaire ne peut pas casser la page. -->
+            <a class="btn kofi" href="https://ko-fi.com/C7O42DESUI" target="_blank" rel="noopener"><img src="assets/kofi-cup.png" alt="" />Support me on Ko-fi</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Déclaration de transparence : le texte complet, tel que publié ===== -->
+      <section id="transparence">
+        <p class="over violet">Transparence</p>
+        <h2>How Joueprends Was Made</h2>
+        <p class="intro">A transparency note from Two Teachers Make — the full statement, exactly as published with the app. Un résumé en français suit le texte anglais.</p>
+
+        <div class="statement">
+          <p>I'm a Grade 7 French Immersion teacher in British Columbia. I built Joueprends for my own classroom, on my own time, with no budget — because I wanted French practice my students would actually ask to play, and because I didn't want my students' information sitting on someone else's server. <b>Joueprends is made for middle school: grades 6, 7 and 8, in French Immersion classes like mine.</b> Every subject, reading level and difficulty in it is calibrated for that age band — not adapted down from high school, and not a primary tool stretched up.</p>
+
+          <p class="keyline">I used AI to build it, and I'm not going to pretend otherwise.</p>
+
+          <p>Joueprends was created with AI assistants (Claude, ChatGPT and Gemini) doing much of the drafting — most of the code, and first drafts of the questions in the activity packs — under my direction. Here is the honest division of labour:</p>
+
+          <h3>The AI did</h3>
+          <ul>
+            <li>Write code from my specifications</li>
+            <li>Draft questions, vocabulary sets and explanations from the BC curriculum</li>
+            <li>Produce first drafts at a scale — more than 850 activity packs — that no teacher working alone could create by hand</li>
+          </ul>
+
+          <h3>I did</h3>
+          <ul>
+            <li>Design the pedagogy and the rules every game follows (the honest version: many of the games are, at heart, choosing the right answer — but the choosing <i>is</i> the move. You pop the bubble, catch the falling word, pick the right potion ingredient. It's multiple choice in a costume, and the costume is the point — kids like it. Other games skip choosing entirely and have students type the answer out, accents and all)</li>
+            <li>Choose the curriculum content, subjects and grade levels</li>
+            <li>Set the standards (typed accents are marked strictly, and Canadian French is never counted as wrong)</li>
+            <li>Review, correct and reject material, including removing content I decided did not belong in a classroom tool</li>
+            <li>Test everything against real classroom constraints — slow Chromebooks, one screen at a time, no student accounts on third-party servers</li>
+          </ul>
+
+          <h3>How it was checked</h3>
+          <p>AI-drafted content can be wrong, so Joueprends has been through a lot of checking: every mathematics answer key was independently recomputed (1,996 questions — zero calculation errors in the final audit); francophone French Immersion teachers audited the French; teacher and student playtests exercised the games end to end; and I spot-check packs myself. Packs are labelled « à réviser » until they've been reviewed. I can't honestly promise that no error survives anywhere in 850+ packs — nobody could — but every error reported to me gets fixed, and updates are always free.</p>
+
+          <h3>Your students' data</h3>
+          <p>Joueprends runs inside <i>your own</i> Google account. Student names and results stay in your spreadsheet, under your control. Nothing is sent to me, nothing is sold, and there are no ads and no in-app purchases — ever. All test data used during development was fictional.</p>
+
+          <h3>The two versions, honestly compared</h3>
+          <p>The <b>standalone version</b> (free, forever) is the whole library — all 850+ activities and every game — in a single file you install in your own Google account. No student accounts, almost no setup. Its records are simple top-3 score lists kept with the app. The <b>connected version</b> (pay-what-you-want) has everything the standalone has, plus the classroom layer a single file can't do:</p>
+          <ul>
+            <li><b>Student sign-in without emails or real passwords</b> — students pick their group and first name, then tap a 4-emoji picture password.</li>
+            <li><b>Results saved per student</b>, so you can see who practised what, instead of scores living on one shared device.</li>
+            <li><b>A teacher dashboard</b> — manage your groups and roster, print student login cards, see class records and who's finished what.</li>
+            <li><b>The activity creator</b> — build your own vocabulary, verb and skill packs in minutes, and they appear for your students automatically.</li>
+            <li><b>Saved imports</b> — add a pack once and it's there for every student, on every device, for good.</li>
+            <li><b>Assignments (devoirs)</b> — set activities for a group with permitted games and a due date; students see their assignments on their home screen, and you see completion counts.</li>
+            <li><b>Favourites that follow the student</b> — a starred game is still starred on the next Chromebook, not just this one.</li>
+          </ul>
+          <p>The honest trade-off: the connected version takes a little more setup (about fifteen minutes, following the install guide), because accounts and a dashboard are real machinery. The standalone exists for teachers who want none of that. Neither version phones home to me — both run entirely inside your own Google account.</p>
+
+          <h3>Why it's pay-what-you-want</h3>
+          <p>The standalone version is free, forever. The connected version is offered at whatever you can pay, including zero, because the point was always the classroom, not the checkout. If it helps your students and you'd like to support future packs, Ko-fi tips are welcome and never required.</p>
+
+          <h3>Feedback — warmly welcomed, with one honest boundary</h3>
+          <p>Tell me about the teaching, please. If a pack is pitched too high or too low for your students, if a topic your program needs is missing, if a vocabulary choice doesn't fit your class, or if you spot an error — a wrong answer, a typo, a French mistake — I want to hear all of it. That feedback genuinely shapes Joueprends: errors get fixed, and your content and level suggestions steer what gets built next.</p>
+          <p>The one subject that's settled is the AI itself. I've thought hard about it, and this page exists so nobody has to guess where I stand. I can't act on feedback about the AI use without unmaking the tool entirely, so those messages will be read kindly — and set aside. If AI involvement is a dealbreaker for you, I truly understand, and there's no hard feeling here: the standalone is free either way, and there are excellent fully teacher-made resources out there too. The hours I have, I'd rather spend making the French better.</p>
+
+          <p><i>One last thing, in the spirit of this page: Joueprends is published under Two Teachers Make — the name my husband and I use for everything we make and share. We're both teachers: Joueprends is my side of the house, and his side is English-language learning tools. Neither of us puts a real name, school or district on any of it. That's deliberate — our students' privacy matters more than our bylines. Everything above is true and checkable; it just travels under that name instead of ours.</i></p>
+
+          <p class="sign">— Two Teachers Make</p>
+
+          <!-- Résumé français officiel de la déclaration. -->
+          <div class="resume">
+            <h3>En résumé — en français</h3>
+            <p>Je suis enseignante en immersion française en Colombie-Britannique. J'ai créé Joueprends pour ma classe — pour les élèves de la 6<sup>e</sup>, 7<sup>e</sup> et 8<sup>e</sup> année en immersion française — sans budget, avec l'aide d'assistants d'intelligence artificielle (Claude, ChatGPT et Gemini) qui ont rédigé une grande partie du code et des premières versions des questions, sous ma direction. La pédagogie, les règles des jeux, le choix du contenu du programme d'études de la C.-B., les corrections et les décisions finales sont les miens. Le contenu a été vérifié : recalcul indépendant de toutes les réponses en mathématiques (1 996 questions), audits par des enseignantes et enseignants francophones en immersion, et tests complets des jeux. Les données des élèves restent dans votre propre compte Google — rien ne m'est envoyé, rien n'est vendu, aucune publicité. La version autonome est gratuite pour toujours; la version connectée est offerte à prix libre, y compris zéro.</p>
+            <p class="sign">— Two Teachers Make</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== Pied de page : la marque, un rappel du bouton Ko-fi ===== -->
+    <footer>
+      <div class="wrap">
+        <div class="foot-flex">
+          <span class="logo" style="font-size:24px;"><span class="j">J</span>oue<span class="p">p</span>rends</span>
+          <span class="spacer"></span>
+          <!-- Deuxième bouton Ko-fi, dans le pied de page : toujours un simple lien stylé, aucun script externe. -->
+          <a class="btn kofi" href="https://ko-fi.com/C7O42DESUI" target="_blank" rel="noopener"><img src="assets/kofi-cup.png" alt="" />Support me on Ko-fi</a>
+        </div>
+        <p>Joueprends est publié sous le nom <b>Two Teachers Make</b> — le nom que deux enseignants utilisent pour tout ce qu'ils créent et partagent. Aucun nom réel, aucune école, aucun district n'y paraît : la vie privée des élèves compte plus que les signatures. Fait en Colombie-Britannique, pour les classes d'immersion française.</p>
+      </div>
+    </footer>
+
+    <script>
+      // ===== Petit jeu « Surprends-moi! » =====
+      // La liste des 22 modes de jeu de l'app, dans l'ordre du menu de l'app.
+      var JP_MODES = [
+        "Choix éclair", "Écrire", "La course", "Tableau de conjugaison", "Écouter",
+        "Paires", "Construis la phrase", "Paires chrono", "Mémoire", "Course de voitures",
+        "Envahisseurs", "Astéroïdes", "Super Saut", "Pac-Vue", "Avion", "Tape-la-taupe",
+        "Anagramme", "Mots croisés", "Ascension", "Le petit café", "Bulles potions",
+        "Le jardin des mots"
+      ];
+      // On récupère le bouton et la zone de texte par leurs identifiants.
+      var jpBtn = document.getElementById("surpriseBtn");
+      var jpPick = document.getElementById("surprisePick");
+      // Garde en mémoire le dernier mode tiré pour ne pas le répéter tout de suite.
+      var jpLast = -1;
+      // Quand on clique le bouton, on tire un mode au hasard et on l'affiche.
+      jpBtn.addEventListener("click", function () {
+        // Tire un nombre entre 0 et 21 (la longueur de la liste, moins un).
+        var i = Math.floor(Math.random() * JP_MODES.length);
+        // Si c'est le même que le dernier, on avance d'un cran dans la liste.
+        if (i === jpLast) { i = (i + 1) % JP_MODES.length; }
+        // Retient ce tirage pour le prochain clic.
+        jpLast = i;
+        // Affiche le nom du mode tiré dans la zone prévue.
+        jpPick.textContent = "🎲 " + JP_MODES[i] + "!";
+      });
+    </script>
+  </body>
+</html>

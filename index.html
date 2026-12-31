@@ -1,0 +1,97 @@
+<!doctype html>
+<!-- Two Teachers Make — brand homepage at the root of twoteachersmake.ca.
+     One self-contained page, no server: all styling lives in <style> below.
+     Plain text wordmark only, per the brand kit — no logo characters, no mascots. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Scale correctly on phones and respect notches/safe areas. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- The brand pages use a deep navy theme, matching the Joueprends page. -->
+    <meta name="color-scheme" content="dark" />
+    <!-- Empty inline icon: stops the browser hunting for /favicon.ico elsewhere. -->
+    <link rel="icon" href="data:," />
+    <title>Two Teachers Make — Things that had to work</title>
+    <!-- Rounded display font + readable body font, loaded from Google Fonts. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+    <style>
+      /* ===== Palette shared with the Joueprends page =====
+         Each --name line defines one colour, reused everywhere via var(--name). */
+      :root{
+        --bg:#141b34;        /* deep navy page background */
+        --panel:#1e2749;     /* card background */
+        --panel2:#27335f;    /* card borders and secondary fills */
+        --ink:#f2f4ff;       /* main text, near-white */
+        --muted:#aab3d6;     /* softer text for supporting lines */
+        --teal:#3fd9c0;      /* brand teal accent */
+        --yellow:#ffd93d;    /* brand yellow accent */
+      }
+      /* Border-box everywhere so padding never widens elements past the screen. */
+      *{box-sizing:border-box}
+      /* Page body: navy, centred column, comfortable padding. */
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:"Nunito",system-ui,sans-serif;
+        min-height:100vh; display:flex; flex-direction:column; align-items:center;
+        padding:48px 20px 40px;
+      }
+      /* Centred content column, never wider than 640px. */
+      main{width:100%; max-width:640px; text-align:center}
+      /* The wordmark: the name itself is the whole identity (brand kit rule). */
+      h1{
+        font-family:"Baloo 2",system-ui,sans-serif; font-weight:800;
+        font-size:clamp(2rem,7vw,3rem); line-height:1.1; margin:0 0 10px;
+      }
+      /* Teal on "Make" — the one accent inside the wordmark. */
+      h1 .accent{color:var(--teal)}
+      /* Tagline under the wordmark, in the softer text colour. */
+      .tagline{color:var(--muted); font-size:1.1rem; margin:0 0 8px}
+      /* One plain sentence about who we are — anonymous, per the brand rules. */
+      .about{color:var(--muted); margin:0 0 36px}
+      /* Product cards stack vertically with breathing room. */
+      .cards{display:flex; flex-direction:column; gap:16px; text-align:left}
+      /* One product card: panel fill, soft border, rounded corners. */
+      .card{
+        background:var(--panel); border:1px solid var(--panel2); border-radius:16px;
+        padding:20px 22px; text-decoration:none; color:var(--ink); display:block;
+      }
+      /* Product name inside a card, in the display font. */
+      .card h2{font-family:"Baloo 2",system-ui,sans-serif; margin:0 0 6px; font-size:1.4rem}
+      /* Joueprends' name in its own yellow, as on its page. */
+      .card h2 .jp{color:var(--yellow)}
+      /* Card description in the softer colour. */
+      .card p{color:var(--muted); margin:0}
+      /* The "more coming" card is quieter — dashed border, no link. */
+      .card.soon{border-style:dashed; opacity:.85}
+      /* Footer line: small, soft, honest. */
+      footer{margin-top:40px; color:var(--muted); font-size:.9rem; text-align:center}
+    </style>
+  </head>
+  <body>
+    <main>
+      <!-- Wordmark and tagline — the same words as our social bios. -->
+      <h1>Two Teachers <span class="accent">Make</span></h1>
+      <p class="tagline">Two teachers. Real classrooms. Things that had to work.</p>
+      <p class="about">Games and tools for French Immersion and ELL classrooms — made for our classes first, shared for yours.</p>
+
+      <div class="cards">
+        <!-- Joueprends: the first product page, live at /joueprends/ on this site. -->
+        <a class="card" href="joueprends/">
+          <h2><span class="jp">Joueprends</span></h2>
+          <p>« Apprendre en jouant » — a classroom arcade of short French games for grades 6 to 8, aligned with the BC curriculum. Honest version: often multiple choice with a costume kids actually like, and typing games too.</p>
+        </a>
+        <!-- Placeholder for the other classroom lines — no names until they are live. -->
+        <div class="card soon">
+          <h2>More on the way</h2>
+          <p>Other games and tools from our classrooms are being prepared. They will appear here when they are ready — not before.</p>
+        </div>
+      </div>
+
+      <footer>
+        <p>Find us on Ko-fi and Instagram as @twoteachersmake.</p>
+      </footer>
+    </main>
+  </body>
+</html>
