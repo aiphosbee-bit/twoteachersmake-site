@@ -54,6 +54,18 @@
       header .fr{color:var(--yellow); font-weight:700}
       /* Section label in the softer colour. */
       header span{color:var(--muted); font-size:.95rem}
+      /* Right side of the bar: section label + fullscreen button side by side. */
+      header .right{display:flex; align-items:center; gap:12px}
+      /* Fullscreen button: a quiet pill that matches the bar. */
+      #fs-btn{
+        background:transparent; color:var(--ink); border:1px solid var(--panel2);
+        border-radius:999px; padding:5px 12px; font:inherit; font-weight:700;
+        font-size:.9rem; cursor:pointer;
+      }
+      /* Slight lift on hover so it reads as clickable. */
+      #fs-btn:hover{background:var(--panel2)}
+      /* Keyboard focus ring for the button too (WCAG). */
+      #fs-btn:focus-visible{outline:2px solid var(--yellow); outline-offset:2px}
       /* The game frame fills every pixel left under the bar. */
       iframe{
         flex:1; width:100%; border:0; display:block; background:var(--bg);
@@ -69,7 +81,13 @@
     <!-- Top bar: back to Small Games; the game below is the French section's first entry. -->
     <header>
       <a href="../">← Small Games</a>
-      <span><span class="fr">L'atelier des potions</span> · Français, 6e à 8e année</span>
+      <!-- Right group: the section label plus the fullscreen toggle button. -->
+      <div class="right">
+        <span><span class="fr">L'atelier des potions</span> · Français, 6e à 8e année</span>
+        <!-- Fullscreen toggle: grows the game frame to fill the whole screen;
+             pressing it again (or Échap) shrinks it back. Script is at the end of the page. -->
+        <button id="fs-btn" type="button" aria-pressed="false">⛶ Plein écran</button>
+      </div>
     </header>
 
     <!-- The game itself, embedded from the self-contained game.html beside this page.
@@ -82,5 +100,29 @@
 
     <!-- If a browser ever blocks the frame, this link opens the game directly. -->
     <p class="fallback">Le jeu ne s'affiche pas ? <a href="game.html">Ouvrir le jeu directement</a>.</p>
+
+    <script>
+      // ===== Fullscreen toggle for the game frame =====
+      // Grab the frame and the button once, when the page loads.
+      const frame = document.getElementById('game-frame');
+      const btn = document.getElementById('fs-btn');
+      // When the button is clicked: if nothing is fullscreen yet, ask the
+      // browser to make the FRAME fullscreen (the game inside rescales itself
+      // to the new size). If the frame is already fullscreen, exit instead.
+      btn.addEventListener('click', () => {
+        if (document.fullscreenElement) {
+          document.exitFullscreen();
+        } else {
+          frame.requestFullscreen();
+        }
+      });
+      // Keep the button's label and pressed state honest whenever fullscreen
+      // changes — including when the player leaves with the Échap key.
+      document.addEventListener('fullscreenchange', () => {
+        const on = document.fullscreenElement === frame;
+        btn.textContent = on ? '⛶ Quitter le plein écran' : '⛶ Plein écran';
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    </script>
   </body>
 </html>
