@@ -11,6 +11,11 @@
     <!-- Icône vide en ligne : empêche le navigateur de chercher /favicon.ico ailleurs. -->
     <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
     <title>Joueprends — Apprendre en jouant</title>
+    <meta name="description" content="Joueprends — une arcade de 854 activités en français pour les classes d'immersion (6e à 8e année) : 22 jeux, aucun compte élève, gratuite pour toujours." />
+    <meta property="og:title" content="Joueprends — Apprendre en jouant" />
+    <meta property="og:description" content="Joueprends — une arcade de 854 activités en français pour les classes d'immersion (6e à 8e année) : 22 jeux, aucun compte élève, gratuite pour toujours." />
+    <meta property="og:type" content="website" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <!-- Police arrondie de l'app (Baloo 2), chargée depuis Google Fonts. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,7 +32,7 @@
         --coral:#ff6b6b;     /* accent corail */
         --yellow:#ffd93d;    /* accent jaune (le J du logo) */
         --teal:#3fd9c0;      /* accent sarcelle (le p du logo) */
-        --violet:#8b7ff0;    /* accent violet */
+        --violet:#9d90f5;    /* accent violet */
         --good:#43d17c;      /* vert « bonne réponse » */
         --kofi:#72a4f2;      /* bleu officiel du bouton Ko-fi */
         --radius:18px;       /* coins arrondis, comme les cartes de l'app */
@@ -90,7 +95,6 @@
       .skip-link{ position:absolute; left:16px; top:-60px; z-index:30; background:var(--panel); color:var(--ink); border:1px solid var(--panel2); border-radius:999px; padding:10px 16px; font-weight:700; text-decoration:none; transition:top .15s ease; }
       .skip-link:focus{ top:12px; }
       /* Focus clavier visible sur les éléments interactifs (WCAG). */
-      a:focus-visible,button:focus-visible{ outline:2px solid var(--yellow); outline-offset:2px; }
       /* ===== Boutons en pilule, comme les .btn de l'app ===== */
       .btn{
         display:inline-flex; align-items:center; gap:9px;
@@ -138,7 +142,7 @@
       .stat:nth-child(4) b{ color:var(--violet); }
 
       /* ===== Sections générales ===== */
-      section{ padding:44px 0 8px; }
+      section{ padding:44px 0 8px; scroll-margin-top:84px; }
       /* Titre de section, gros et arrondi. */
       h2{ font-size:clamp(28px,5vw,38px); font-weight:800; margin:0 0 6px; line-height:1.15; }
       /* Petit surtitre coloré au-dessus des titres de section. */
@@ -151,7 +155,7 @@
 
       /* Grille de cartes qui s'adapte : colonnes automatiques, empilées sur téléphone. */
       .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:14px; }
-      .grid.two{ grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); }
+      .grid.two{ grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); }
       /* Carte : même recette que les .card de l'app. */
       .card{
         background:var(--panel); border:2px solid var(--panel2); border-radius:var(--radius);
@@ -255,7 +259,7 @@
         <!-- Mot-symbole : le J est jaune et le p est sarcelle, comme dans l'app. -->
         <!-- Logo Two Teachers Make : ramène à la page d'accueil du site (../). -->
         <a class="ttm-home" href="../" title="Two Teachers Make — retour à l'accueil">
-          <svg viewBox="0 0 240 150" aria-hidden="true" focusable="false"><path fill="#35c4ae" d="M28 42 C58 24 94 28 116 56 L116 116 C94 92 58 86 28 98 Z"/><path fill="#ffc93c" d="M212 42 C182 24 146 28 124 56 L124 116 C146 92 182 86 212 98 Z"/><path fill="#fdf6e0" d="M120 2 C123.5 16 129.5 22 143 26 C129.5 30 123.5 36 120 50 C116.5 36 110.5 30 97 26 C110.5 22 116.5 16 120 2 Z"/></svg>
+          <svg viewBox="0 0 252 150" aria-hidden="true" focusable="false"><path fill="#35c4ae" d="M0 52 C24 40 44 38 62 40 C88 44 108 54 120 66 L120 150 C96 132 48 118 0 126 Z"/><path fill="#ffc93c" d="M252 52 C228 40 208 38 190 40 C164 44 144 54 132 66 L132 150 C156 132 204 118 252 126 Z"/><path fill="#fdf6e0" d="M126 0 C133 20 140 24 152 29 C140 34 133 38 126 58 C119 38 112 34 100 29 C112 24 119 20 126 0 Z"/></svg>
           <span>Two Teachers<br />Make</span>
         </a>
         <span class="logo"><span class="j">J</span>oue<span class="p">p</span>rends</span>
@@ -276,7 +280,7 @@
       <div class="hero">
         <h1 class="biglogo"><span class="j">J</span>oue<span class="p">p</span>rends</h1>
         <p class="lede">Une arcade de jeux courts en français pour les classes d'immersion française — 6<sup>e</sup>, 7<sup>e</sup> et 8<sup>e</sup> année, alignée sur le programme de la Colombie-Britannique.</p>
-        <p class="lede-en">A French-language game arcade for French Immersion classrooms, grades 6 to 8, aligned with the BC curriculum.</p>
+        <p class="lede-en" lang="en">A French-language game arcade for French Immersion classrooms, grades 6 to 8, aligned with the BC curriculum.</p>
         <div class="cta">
           <!-- Bouton principal : ouvre l'app réelle dans un NOUVEL onglet.
                (L'app n'est jamais intégrée en iframe dans cette page.) -->
@@ -304,27 +308,27 @@
             <!-- Six cartes qui expliquent le fonctionnement, une idée par carte. -->
             <div class="grid">
               <div class="card">
-                <h4>🎯 La réponse, c'est le geste</h4>
+                <h3>🎯 La réponse, c'est le geste</h3>
                 <p>Honnêtement : plusieurs jeux sont, au fond, des choix de réponses — mais <b>le choix est le geste</b> : éclater la bulle, attraper le mot qui tombe, choisir le bon ingrédient de potion. Et d'autres jeux font <b>écrire la réponse au complet</b>, accents compris.</p>
               </div>
               <div class="card">
-                <h4>📚 Aligné sur le programme de la C.-B.</h4>
+                <h3>📚 Aligné sur le programme de la C.-B.</h3>
                 <p>Les activités suivent le <b>programme d'études de la Colombie-Britannique</b> : en sciences, chaque série est organisée par grande idée officielle, avec le contenu et les compétences du programme.</p>
               </div>
               <div class="card">
-                <h4>✏️ Les accents comptent</h4>
+                <h3>✏️ Les accents comptent</h3>
                 <p>En mode écriture, les accents sont <b>corrigés strictement</b> — é, è, ç, circonflexes — et le <b>français canadien n'est jamais compté comme une erreur</b>.</p>
               </div>
               <div class="card">
-                <h4>🔊 Lecture à voix haute</h4>
+                <h3>🔊 Lecture à voix haute</h3>
                 <p>Presque tout peut être <b>écouté</b> : la question est lue à voix haute, sauf quand écouter donnerait la réponse (comme en orthographe, où c'est la phrase complète qui devient une dictée).</p>
               </div>
               <div class="card">
-                <h4>📖 Une mini-leçon avec chaque activité</h4>
+                <h3>📖 Une mini-leçon avec chaque activité</h3>
                 <p>Chaque série commence par une <b>courte leçon</b> qui explique la notion avant de jouer — la pratique vient après l'enseignement, pas à sa place.</p>
               </div>
               <div class="card">
-                <h4>🔒 Les données restent chez vous</h4>
+                <h3>🔒 Les données restent chez vous</h3>
                 <p>Joueprends fonctionne <b>dans votre propre compte Google</b>. Les noms et les résultats de vos élèves restent dans votre feuille de calcul, sous votre contrôle. Rien n'est envoyé à l'extérieur, rien n'est vendu.</p>
               </div>
             </div>
@@ -438,7 +442,7 @@
         <!-- Zone de soutien : le bouton Ko-fi vit ici, loin des boutons que les élèves touchent. -->
         <div class="card" style="margin-top:14px;">
           <h3>☕ Soutenir Joueprends</h3>
-          <p>La version autonome est gratuite pour toujours et la version connectée est à prix libre, y compris zéro — le but a toujours été la classe, pas le passage à la caisse. Si Joueprends aide vos élèves et que vous voulez encourager la création de nouvelles activités, les pourboires Ko-fi sont bienvenus, jamais requis.</p>
+          <p>La version autonome est gratuite pour toujours et la version connectée (en préparation) sera à prix libre, y compris zéro — le but a toujours été la classe, pas le passage à la caisse. Si Joueprends aide vos élèves et que vous voulez encourager la création de nouvelles activités, les pourboires Ko-fi sont bienvenus, jamais requis.</p>
           <div style="margin-top:6px;">
             <!-- Bouton Ko-fi = un simple lien stylé avec la petite tasse.
                  On n'utilise PAS le script Widget_2 de Ko-fi : il écrit dans la
@@ -453,9 +457,9 @@
       <section id="transparence">
         <p class="over violet">Transparence</p>
         <h2>How Joueprends Was Made</h2>
-        <p class="intro">A transparency note from Two Teachers Make — the full statement, exactly as published with the app. Un résumé en français suit le texte anglais.</p>
+        <p class="intro">A transparency note from Two Teachers Make — the full statement, exactly as published with the app. Un résumé en français suit le texte anglais. Note: the connected version described below is still in preparation — the standalone version is the one available now.</p>
 
-        <div class="statement">
+        <div class="statement" lang="en">
           <p>I'm a Grade 7 French Immersion teacher in British Columbia. I built Joueprends for my own classroom, on my own time, with no budget — because I wanted French practice my students would actually ask to play, and because I didn't want my students' information sitting on someone else's server. <b>Joueprends is made for middle school: grades 6, 7 and 8, in French Immersion classes like mine.</b> Every subject, reading level and difficulty in it is calibrated for that age band — not adapted down from high school, and not a primary tool stretched up.</p>
 
           <p class="keyline">I used AI to build it, and I'm not going to pretend otherwise.</p>
@@ -509,7 +513,7 @@
           <p class="sign">— Two Teachers Make</p>
 
           <!-- Résumé français officiel de la déclaration. -->
-          <div class="resume">
+          <div class="resume" lang="fr">
             <h3>En résumé — en français</h3>
             <p>Je suis enseignante en immersion française en Colombie-Britannique. J'ai créé Joueprends pour ma classe — pour les élèves de la 6<sup>e</sup>, 7<sup>e</sup> et 8<sup>e</sup> année en immersion française — sans budget, avec l'aide d'assistants d'intelligence artificielle (Claude, ChatGPT et Gemini) qui ont rédigé une grande partie du code et des premières versions des questions, sous ma direction. La pédagogie, les règles des jeux, le choix du contenu du programme d'études de la C.-B., les corrections et les décisions finales sont les miens. Le contenu a été vérifié : recalcul indépendant de toutes les réponses en mathématiques (1 996 questions), audits par des enseignantes et enseignants francophones en immersion, et tests complets des jeux. Les données des élèves restent dans votre propre compte Google — rien ne m'est envoyé, rien n'est vendu, aucune publicité. La version autonome est gratuite pour toujours; la version connectée est offerte à prix libre, y compris zéro.</p>
             <p class="sign">— Two Teachers Make</p>

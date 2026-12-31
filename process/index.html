@@ -14,6 +14,11 @@
     <!-- Empty inline icon: stops the browser hunting for /favicon.ico elsewhere. -->
     <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
     <title>How We Make Things — Two Teachers Make</title>
+    <meta name="description" content="How We Make Things — the five checks every Two Teachers Make game or tool has to pass, how we test in real classrooms, and how finished work reaches teachers." />
+    <meta property="og:title" content="How We Make Things — Two Teachers Make" />
+    <meta property="og:description" content="How We Make Things — the five checks every Two Teachers Make game or tool has to pass, how we test in real classrooms, and how finished work reaches teachers." />
+    <meta property="og:type" content="website" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <!-- Apply the saved theme (or the system preference) before anything paints,
          so visitors never see a flash of the wrong colours. -->
     <script>
@@ -70,7 +75,7 @@
       /* Centred content column, never wider than 640px. */
       main{width:100%; max-width:640px}
       /* Top row: back link on the left, theme toggle on the right. */
-      .topbar{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:24px}
+      .topbar{width:100%; max-width:640px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:24px}
       /* Skip link: hidden off the top until a keyboard user tabs to it, then it appears. */
       .skip-link{position:absolute; left:16px; top:-60px; z-index:30; background:var(--panel); color:var(--ink); border:1px solid var(--panel2); border-radius:999px; padding:10px 16px; font-weight:700; text-decoration:none; transition:top .15s ease}
       .skip-link:focus{top:12px}
@@ -120,17 +125,15 @@
       /* The brand logo above the page title: centred, modest size. */
       .logo-mark{display:block; margin:10px auto 4px; width:84px; height:auto}
       /* Footer line: small, soft, honest. */
-      footer{margin-top:40px; color:var(--muted); font-size:.9rem; text-align:center}
+      footer{width:100%; max-width:640px; margin-top:40px; color:var(--muted); font-size:.9rem; text-align:center}
       footer a{color:var(--muted)}
     </style>
   </head>
   <body>
     <!-- Skip link: lets keyboard and screen-reader users jump past the navigation. -->
     <a class="skip-link" href="#content">Skip to content</a>
-    <main id="content">
-      <!-- Navigation bar: logo home-link, page links, dark/light toggle. -->
       <header class="topbar">
-        <a class="brand-home" href="../" aria-label="Two Teachers Make — home"><svg viewBox="0 0 240 150" aria-hidden="true" focusable="false"><path fill="#35c4ae" d="M28 42 C58 24 94 28 116 56 L116 116 C94 92 58 86 28 98 Z"/><path fill="#ffc93c" d="M212 42 C182 24 146 28 124 56 L124 116 C146 92 182 86 212 98 Z"/><path fill="var(--spark)" d="M120 2 C123.5 16 129.5 22 143 26 C129.5 30 123.5 36 120 50 C116.5 36 110.5 30 97 26 C110.5 22 116.5 16 120 2 Z"/></svg></a>
+        <a class="brand-home" href="../" aria-label="Two Teachers Make — home"><svg viewBox="0 0 252 150" aria-hidden="true" focusable="false"><path fill="#35c4ae" d="M0 52 C24 40 44 38 62 40 C88 44 108 54 120 66 L120 150 C96 132 48 118 0 126 Z"/><path fill="#ffc93c" d="M252 52 C228 40 208 38 190 40 C164 44 144 54 132 66 L132 150 C156 132 204 118 252 126 Z"/><path fill="var(--spark)" d="M126 0 C133 20 140 24 152 29 C140 34 133 38 126 58 C119 38 112 34 100 29 C112 24 119 20 126 0 Z"/></svg></a>
         <nav class="sitenav" aria-label="Site">
           <a href="../games/">Small Games</a>
           <a href="../joueprends/">Joueprends</a>
@@ -139,16 +142,16 @@
         </nav>
         <button class="theme-toggle" id="themeToggle" type="button">☀ Light mode</button>
       </header>
-
+    <main id="content">
       <!-- The brand mark: an open book (teal + yellow pages) with a sparkle,
            rebuilt as inline vector code so it stays crisp at any size. -->
-      <svg class="logo-mark small" viewBox="0 0 240 150" role="img" aria-label="Two Teachers Make logo — an open book">
+      <svg class="logo-mark small" viewBox="0 0 252 150" role="img" aria-label="Two Teachers Make logo — an open book">
         <!-- Left page, in brand teal. -->
-        <path fill="#35c4ae" d="M28 42 C58 24 94 28 116 56 L116 116 C94 92 58 86 28 98 Z"/>
+        <path fill="#35c4ae" d="M0 52 C24 40 44 38 62 40 C88 44 108 54 120 66 L120 150 C96 132 48 118 0 126 Z"/>
         <!-- Right page, in brand yellow. -->
-        <path fill="#ffc93c" d="M212 42 C182 24 146 28 124 56 L124 116 C146 92 182 86 212 98 Z"/>
+        <path fill="#ffc93c" d="M252 52 C228 40 208 38 190 40 C164 44 144 54 132 66 L132 150 C156 132 204 118 252 126 Z"/>
         <!-- The sparkle above the book; its colour swaps with the theme (see --spark). -->
-        <path fill="var(--spark)" d="M120 2 C123.5 16 129.5 22 143 26 C129.5 30 123.5 36 120 50 C116.5 36 110.5 30 97 26 C110.5 22 116.5 16 120 2 Z"/>
+        <path fill="var(--spark)" d="M126 0 C133 20 140 24 152 29 C140 34 133 38 126 58 C119 38 112 34 100 29 C112 24 119 20 126 0 Z"/>
       </svg>
       <!-- Title and the one-sentence version of the whole page. -->
       <h1>How we <span class="accent">make</span> things</h1>
@@ -176,14 +179,14 @@
         <!-- Step 4: release and feedback. -->
         <div class="step">
           <h2><span class="num">4.</span>We share it, and we keep listening</h2>
-          <p>Finished work goes out through Gumroad and Ko-fi, priced for teachers because we are teachers. Feedback about content, level, or errors is genuinely welcome — it is how the next version gets better — and we say so on every product page.</p>
+          <p>Finished work goes out through Gumroad and Ko-fi. Standalone things are free forever; connected versions are pay-what-you-want, priced for teachers because we are teachers — and no student accounts, ever: where a connected version needs setting up, the teacher does it once (about 15 minutes), never the students. Feedback about content, level, or errors is genuinely welcome — it is how the next version gets better — and we say so on every product page.</p>
         </div>
       </div>
 
-      <footer>
-        <p><a href="../">Two Teachers Make</a> · <a href="../games/">Small games</a> · <a href="../about/">Who we are</a><br />Find us on Ko-fi and Instagram as @twoteachersmake.</p>
-      </footer>
     </main>
+      <footer>
+        <p><a href="../">Two Teachers Make</a> · <a href="../games/">Small Games</a> · <a href="../about/">Who We Are</a><br />Find us on <a href="https://ko-fi.com/C7O42DESUI" target="_blank" rel="noopener">Ko-fi</a> and <a href="https://www.instagram.com/twoteachersmake/" target="_blank" rel="noopener">Instagram</a> as <a href="https://www.instagram.com/twoteachersmake/" target="_blank" rel="noopener">@twoteachersmake</a>.</p>
+      </footer>
 
     <!-- Theme toggle wiring: flip the theme, remember the choice for next time. -->
     <script>
