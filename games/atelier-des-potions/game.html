@@ -5673,7 +5673,7 @@ function distractorsDifficile(answer, verb, tense, pron) {
     }
   }
   if (answer.endsWith('s')) push(answer.slice(0, -1)); else push(answer + 's');     // drop or add a final s
-  if (answer.endsWith('e')) push(answer.slice(0, -1)); else push(answer + 'e');     // drop or add a final e
+  if (answer.endsWith('e')) push(answer.slice(0, -1)); else if (!answer.endsWith('s')) push(answer + 'e'); // drop or add a final e — but never after an s: « êtese »/« sommese » are the same letter-salad family as the old « alléese »
   const out = [...shuffle(priority), ...shuffle(pool)].slice(0, 2);                 // priority traps first, then 1-edit near-misses
   if (out.length < 2) for (const d of distractorsMoyen(answer, verb, tense, pron)) { if (!out.includes(d) && d !== answer) out.push(d); if (out.length >= 2) break; } // never return fewer than 2: top up from the Moyen generator
   return out.slice(0, 2);                                                           // exactly two distractors
@@ -5754,7 +5754,7 @@ function addSmoke(x, y, tinted) { S.smokes.push({ x, y, life: 0, max: 1.25, tint
 // burst: a small particle burst (coins on success, grey sparks on error).
 function burst(x, y, n, color, kind) { for (let i = 0; i < n; i++) S.particles.push({ x: x + (Math.random() - 0.5) * 90, y, vx: (Math.random() - 0.5) * 90, vy: -60 - Math.random() * 90, size: 8 + Math.random() * 12, color, life: 0, max: 0.6 + Math.random() * 0.5, kind }); }
 // startGame: reset everything and open the shop for the chosen difficulty.
-function startGame(diff) {
+function startGame(diff) { S.kbMode = false; // bubble wording starts as mouse instructions each game; a played digit flips it (panel: last game's keyboard wording confused the next student on a shared Chromebook)
   S.treasure = numOr0(safeGet('atelier_treasure'));                                               // refresh the lifetime Trésor (corrupt value → 0, never NaN)
   S.diff = diff; S.screen = 'playing'; S.timeLeft = DIFFICULTIES[diff].duration; S.elapsed = 0; // clock for this difficulty
   S.score = 0; S.potions = 0; S.stats = {}; S.streak = 0; S.bestStreak = 0; S.tier = 1; S.orderCount = 0;    // score state reset
