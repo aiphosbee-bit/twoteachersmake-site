@@ -1,0 +1,79 @@
+<!doctype html>
+<!-- L'atelier des potions — play page at twoteachersmake.ca/games/atelier-des-potions/.
+     The game itself is a single self-contained HTML file (game.html, beside this page);
+     this page embeds it in a frame so the address bar shows our own clean URL.
+     Same slim-bar pattern as the Joueprends play page. -->
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Scale correctly on phones and respect notches/safe areas. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- Deep navy theme, matching the Small Games page and the game itself. -->
+    <meta name="color-scheme" content="dark" />
+    <!-- Favicon: the open-book mark at the site root, two folders up from here. -->
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <title>L'atelier des potions — Small Games · Two Teachers Make</title>
+    <!-- Rounded display font + readable body font, loaded from Google Fonts. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+    <style>
+      /* ===== Palette — the same brand navy family as the rest of the site =====
+         Each --name line defines one colour, reused everywhere via var(--name). */
+      :root{
+        --bg:#141b34;        /* fond marine profond */
+        --panel:#1e2749;     /* fond de la barre du haut */
+        --panel2:#27335f;    /* bordure sous la barre */
+        --ink:#f2f4ff;       /* texte principal, presque blanc */
+        --muted:#aab3d6;     /* texte doux pour les lignes secondaires */
+        --yellow:#ffd93d;    /* jaune de la marque, pour le nom du jeu */
+      }
+      /* Border-box everywhere so padding never widens elements past the screen. */
+      *{box-sizing:border-box}
+      /* The page is a full-height column: slim top bar, then the game frame. */
+      html,body{height:100%}
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:"Nunito",system-ui,sans-serif;
+        display:flex; flex-direction:column;
+      }
+      /* Slim top bar: back link on the left, section name on the right. */
+      header{
+        display:flex; align-items:center; justify-content:space-between;
+        padding:10px 16px; background:var(--panel);
+        border-bottom:1px solid var(--panel2);
+      }
+      /* Back link returns to the Small Games page. */
+      header a{color:var(--ink); text-decoration:none; font-weight:700}
+      /* The game's name in the bar, in brand yellow. */
+      header .fr{color:var(--yellow); font-weight:700}
+      /* Section label in the softer colour. */
+      header span{color:var(--muted); font-size:.95rem}
+      /* The game frame fills every pixel left under the bar. */
+      iframe{
+        flex:1; width:100%; border:0; display:block; background:var(--bg);
+      }
+      /* Fallback line under the frame, only useful if the frame is blocked. */
+      .fallback{padding:8px 16px; color:var(--muted); font-size:.9rem; text-align:center}
+      .fallback a{color:var(--muted)}
+    </style>
+  </head>
+  <body>
+    <!-- Top bar: back to Small Games; the game below is the French section's first entry. -->
+    <header>
+      <a href="../">← Small Games</a>
+      <span><span class="fr">L'atelier des potions</span> · Français, 6e à 8e année</span>
+    </header>
+
+    <!-- The game itself, embedded from the self-contained game.html beside this page.
+         Visitors see twoteachersmake.ca/games/atelier-des-potions/ in the address bar. -->
+    <iframe
+      src="game.html"
+      title="L'atelier des potions — jeu de conjugaison"
+      allowfullscreen
+    ></iframe>
+
+    <!-- If a browser ever blocks the frame, this link opens the game directly. -->
+    <p class="fallback">Le jeu ne s'affiche pas ? <a href="game.html">Ouvrir le jeu directement</a>.</p>
+  </body>
+</html>
