@@ -2683,7 +2683,7 @@ const AudioFX = (()=>{
     const L = RACE_LEAD[i % 64];
     if(L) tone({ f0: L, dur: RACE_SPB * 1.6, type: 'square', vol: 0.055, when });
   }
-  // Paires chrono's sweet song: cheerful and plucky (the first
+  // Paires chrono's sweet song: cheerful and plucky (note: the first
   // version sounded like a lullaby) — short triangle plucks with a little
   // pitch sag, a bouncing root-fifth bass and a pentatonic melody over
   // C - G - Am - F. 32 eighth steps at 0.30 s = a 9.6 s loop.
@@ -7247,8 +7247,8 @@ const CF_DRINKS = [
   { id:'coldbrew', label:'Cold brew glacé', icon:'🧊', iced:true }
 ];
 const CF_CAMEOS = [
-  { name:'Mme Sophia', badge:false, skin:'#f2c297', shirt:'#b56576', hair:'#6d4c2f', style:4, glasses:true },
-  { name:'M. Mark', badge:false, skin:'#e8b08a', shirt:'#5b7a99', hair:'#5d4630', style:7, streaks:true, beard:'#5d4630', beardFleck:true, book:true, glasses:true },
+  { name:'Mme Colette', badge:false, skin:'#f2c297', shirt:'#b56576', hair:'#6d4c2f', style:4, glasses:true },
+  { name:'M. Hugo', badge:false, skin:'#e8b08a', shirt:'#5b7a99', hair:'#5d4630', style:7, streaks:true, beard:'#5d4630', beardFleck:true, book:true, glasses:true },
   { name:'MrBeast', skin:'#f2c297', shirt:'#232323', hair:'#3a2a1a', style:8, beard:'#3a2a1a' },
   { name:'Preston', skin:'#ffdbac', shirt:'#e63946', hair:'#d9a441', style:6 },
   { name:'Aphmau', skin:'#f2c297', shirt:'#7c5cbf', hair:'#4a2a6d', style:4, ears:true },
@@ -7338,7 +7338,7 @@ function startCafe(pack){
   renderCafePrompt();
   g.raf = requestAnimationFrame(cfLoop);
 }
-const CF_VOICES = { 'Mme Sophia':'f', 'M. Mark':'m', 'MrBeast':'m', 'Preston':'m', 'Aphmau':'f', 'Flamingo':'m', 'Kreek':'m', 'Taylor':'f', 'Sabrina':'f', 'Olivia':'f', 'Lionel':'m', 'Cristiano':'m', 'Caitlin':'f', 'Stephen':'m', 'Shohei':'m', 'Jeune youtubeuse':'f', 'Jeune gamer':'m' };
+const CF_VOICES = { 'Mme Colette':'f', 'M. Hugo':'m', 'MrBeast':'m', 'Preston':'m', 'Aphmau':'f', 'Flamingo':'m', 'Kreek':'m', 'Taylor':'f', 'Sabrina':'f', 'Olivia':'f', 'Lionel':'m', 'Cristiano':'m', 'Caitlin':'f', 'Stephen':'m', 'Shohei':'m', 'Jeune youtubeuse':'f', 'Jeune gamer':'m' };
 function cfVoiceOf(cam){ if(cam.name === 'Star de K-pop') return Math.random() < 0.5 ? 'f' : 'm'; return CF_VOICES[cam.name] || 'f'; }
 function cfSpawn(g){
   const it = g.items[g.itemIdx % g.items.length]; g.itemIdx++;
