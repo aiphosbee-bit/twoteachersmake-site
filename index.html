@@ -100,7 +100,9 @@
       /* Tagline under the wordmark, in the softer text colour. */
       .tagline{color:var(--muted); font-size:1.1rem; margin:0 0 8px}
       /* One plain sentence about who we are — anonymous, per the brand rules. */
-      .about{color:var(--muted); margin:0 0 36px}
+      .about{color:var(--muted); margin:0 0 10px}
+      /* The three reassurances a teacher looks for first, right under the intro. */
+      .reassure{color:var(--ink); font-weight:700; margin:0 0 36px}
       /* Product cards stack vertically with breathing room. */
       .cards{display:flex; flex-direction:column; gap:16px; text-align:left}
       /* One product card: panel fill, soft border, rounded corners. */
@@ -153,12 +155,14 @@
       <h1>Two Teachers <span class="accent">Make</span></h1>
       <p class="tagline">Two teachers. Real classrooms. Things that had to work.</p>
       <p class="about">Games and tools for French Immersion and ELL classrooms — made for our classes first, shared for yours.</p>
+      <!-- First-screen answers: price, accounts, data — the questions teachers ask before anything else. -->
+      <p class="reassure">Free or pay-what-you-want · No student accounts · Student data stays in your own Google account</p>
 
       <div class="cards">
         <!-- Joueprends: the first product page, live at /joueprends/ on this site. -->
         <a class="card" href="joueprends/">
           <h2><span class="jp">Joueprends</span></h2>
-          <p>« Apprendre en jouant » — a classroom arcade of short French games for grades 6 to 8, aligned with the BC curriculum. Honest version: often multiple choice with a costume kids actually like, and typing games too.</p>
+          <p>« Apprendre en jouant » — a free classroom arcade of short French games for grades 6 to 8, aligned with the BC curriculum. Honest version: often multiple choice with a costume kids actually like, and typing games too.</p>
         </a>
         <!-- Small Games: the shelf of short browser games, live at /games/ on this site. -->
         <a class="card" href="games/">
