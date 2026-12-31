@@ -71,6 +71,12 @@
       .logo{ font-size:28px; font-weight:800; letter-spacing:.5px; line-height:1; }
       .logo .j{ color:var(--yellow); }
       .logo .p{ color:var(--teal); }
+      /* Lien maison Two Teachers Make : le logo-livre ramène à la page d'accueil du site. */
+      .ttm-home{ display:inline-flex; align-items:center; gap:9px; text-decoration:none; padding-right:14px; border-right:1px solid var(--panel2); }
+      /* Le logo-livre lui-même : 40 px de large, hauteur automatique. */
+      .ttm-home svg{ width:40px; height:auto; display:block; }
+      /* Les mots « Two Teachers Make » à côté du logo, en texte doux. */
+      .ttm-home span{ font-family:"Nunito",system-ui,sans-serif; font-size:13px; font-weight:700; color:var(--muted); line-height:1.15; }
       /* Slogan en italique à côté du logo. */
       .tagline{ color:var(--muted); font-size:14px; font-style:italic; font-family:"Nunito",system-ui,sans-serif; }
       /* Pousse le menu complètement à droite. */
@@ -82,6 +88,11 @@
       }
       nav a:hover{ background:var(--panel2); }
 
+      /* Lien d'évitement : invisible jusqu'à ce qu'un utilisateur au clavier y arrive par Tab. */
+      .skip-link{ position:absolute; left:16px; top:-60px; z-index:30; background:var(--panel); color:var(--ink); border:1px solid var(--panel2); border-radius:999px; padding:10px 16px; font-weight:700; text-decoration:none; transition:top .15s ease; }
+      .skip-link:focus{ top:12px; }
+      /* Focus clavier visible sur les éléments interactifs (WCAG). */
+      a:focus-visible,button:focus-visible{ outline:2px solid var(--yellow); outline-offset:2px; }
       /* ===== Boutons en pilule, comme les .btn de l'app ===== */
       .btn{
         display:inline-flex; align-items:center; gap:9px;
@@ -190,6 +201,19 @@
       .price{ font-size:22px; font-weight:800; }
       .price.free{ color:var(--good); }
       .price.pwyw{ color:var(--yellow); }
+      /* Pastille « en préparation » : dit honnêtement qu'une version n'est pas encore offerte. */
+      .badge-soon{
+        display:inline-block; background:var(--panel2); color:var(--ink);
+        border:1px solid var(--muted); border-radius:999px;
+        padding:3px 12px; font-size:14px; font-weight:700; margin:2px 0 6px;
+      }
+      /* Bloc d'appel à l'action répété après les versions : la « porte » de la page. */
+      .cta-block{
+        text-align:center; margin-top:22px; padding:26px 20px;
+        background:var(--panel); border:1px solid var(--panel2); border-radius:16px;
+      }
+      .cta-block h3{ margin:0 0 6px; }
+      .cta-block p{ margin:0 auto 16px; max-width:560px; color:var(--muted); }
       /* Bouton pleine largeur au bas d'une carte de version. */
       .card .foot{ margin-top:auto; padding-top:12px; }
       .card .foot .btn{ width:100%; justify-content:center; }
@@ -232,11 +256,18 @@
     </style>
   </head>
   <body>
+    <!-- Lien d'évitement : sauter le menu pour aller droit au contenu. -->
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
     <!-- ===== En-tête : logo + menu, comme dans l'app ===== -->
     <header>
       <div class="wrap bar">
         <a class="brand-home" href="../" lang="en">← Two Teachers Make</a>
         <!-- Mot-symbole : le J est jaune et le p est sarcelle, comme dans l'app. -->
+        <!-- Logo Two Teachers Make : ramène à la page d'accueil du site (../). -->
+        <a class="ttm-home" href="../" title="Two Teachers Make — retour à l'accueil">
+          <svg viewBox="0 0 240 150" aria-hidden="true" focusable="false"><path fill="#35c4ae" d="M28 42 C58 24 94 28 116 56 L116 116 C94 92 58 86 28 98 Z"/><path fill="#ffc93c" d="M212 42 C182 24 146 28 124 56 L124 116 C146 92 182 86 212 98 Z"/><path fill="#fdf6e0" d="M120 2 C123.5 16 129.5 22 143 26 C129.5 30 123.5 36 120 50 C116.5 36 110.5 30 97 26 C110.5 22 116.5 16 120 2 Z"/></svg>
+          <span>Two Teachers<br />Make</span>
+        </a>
         <span class="logo"><span class="j">J</span>oue<span class="p">p</span>rends</span>
         <span class="tagline">Apprendre en jouant</span>
         <span class="spacer"></span>
@@ -250,7 +281,7 @@
       </div>
     </header>
 
-    <main class="wrap">
+    <main class="wrap" id="contenu">
       <!-- ===== Héros : le nom, l'idée, le bouton pour jouer ===== -->
       <div class="hero">
         <h1 class="biglogo"><span class="j">J</span>oue<span class="p">p</span>rends</h1>
@@ -259,7 +290,7 @@
         <div class="cta">
           <!-- Bouton principal : ouvre l'app réelle dans un NOUVEL onglet.
                (L'app n'est jamais intégrée en iframe dans cette page.) -->
-          <a class="btn primary" href="jouer/">▶ Ouvrir et jouer</a>
+          <a class="btn primary" href="jouer/">▶ Jouer à la démo — gratuit</a>
           <!-- Bouton secondaire : fait défiler jusqu'aux deux versions. -->
           <a class="btn yellow" href="#versions">Voir les versions</a>
         </div>
@@ -310,7 +341,7 @@
           </div>
           <!-- Image de marque : les 854 activités et leurs matières. -->
           <figure class="framed" style="margin:0;">
-            <img src="assets/packs-854.png" alt="Illustration : 854 activités en français, entourées des icônes des matières — lecture, calcul, sciences, géographie, arts, santé, éducation physique, technologie et communication." />
+            <img src="assets/packs-854.webp" width="1024" height="1024" loading="lazy" alt="Illustration : 854 activités en français, entourées des icônes des matières — lecture, calcul, sciences, géographie, arts, santé, éducation physique, technologie et communication." />
             <figcaption>854 activités prêtes à jouer, dans 9 matières — aucune préparation requise pour l'enseignante ou l'enseignant.</figcaption>
           </figure>
         </div>
@@ -339,7 +370,7 @@
         <div class="split">
           <!-- Image de marque : les 22 façons de jouer. -->
           <figure class="framed" style="margin:0;">
-            <img src="assets/modes-22.png" alt="Illustration sur fond marine : « 22 façons de jouer », entourée d'icônes de jeux — cartes, bulles, café, mots croisés, cible, fusée et drapeau de course." />
+            <img src="assets/modes-22.webp" width="1024" height="1024" loading="lazy" alt="Illustration sur fond marine : « 22 façons de jouer », entourée d'icônes de jeux — cartes, bulles, café, mots croisés, cible, fusée et drapeau de course." />
             <figcaption>Des jeux de pratique et des jeux d'arcade, tous branchés sur les mêmes activités.</figcaption>
           </figure>
           <div>
@@ -366,7 +397,7 @@
       <section id="versions">
         <p class="over yellow">Les versions</p>
         <h2>Gratuit pour toujours, ou prix libre</h2>
-        <p class="intro">Le principe directeur : <b>ne jamais nuire à l'apprentissage</b>. L'élève ne paie jamais; il n'y a ni mur payant, ni publicité, ni abonnement qui expire devant une classe. Les deux versions roulent entièrement dans votre propre compte Google.</p>
+        <p class="intro">Le principe directeur : <b>ne jamais nuire à l'apprentissage</b>. L'élève ne paie jamais; il n'y a ni mur payant, ni publicité, ni abonnement qui expire devant une classe. Les deux versions roulent entièrement dans votre propre compte Google. <b>La version autonome est disponible dès maintenant; la version connectée est en préparation.</b></p>
         <div class="grid two">
           <!-- Carte de la version autonome (gratuite). -->
           <div class="card">
@@ -381,14 +412,16 @@
             </ul>
             <div class="foot">
               <!-- Le même bouton que dans le héros : l'app réelle, nouvel onglet. -->
-              <a class="btn primary" href="jouer/">▶ Ouvrir et jouer</a>
+              <a class="btn primary" href="jouer/">▶ Jouer — gratuit</a>
             </div>
           </div>
           <!-- Carte de la version connectée (prix libre). -->
           <div class="card">
             <h3>Version connectée</h3>
+            <!-- Honnêteté : cette version n'est pas encore offerte; la pastille le dit avant le prix. -->
+            <p><span class="badge-soon">En préparation — pas encore disponible</span></p>
             <p class="price pwyw">Prix libre — y compris zéro</p>
-            <p>Tout ce que la version autonome offre, plus la couche « classe » qu'un seul fichier ne peut pas faire. Environ quinze minutes d'installation, guide à l'appui.</p>
+            <p>Bientôt : tout ce que la version autonome offre, plus la couche « classe » qu'un seul fichier ne peut pas faire. Environ quinze minutes d'installation, guide à l'appui. Voici ce qui s'en vient :</p>
             <ul>
               <li><b>Connexion sans courriel ni vrai mot de passe</b> : l'élève choisit son groupe et son prénom, puis touche un mot de passe-image de 4 émojis</li>
               <li><b>Résultats par élève</b> : voyez qui a pratiqué quoi</li>
@@ -402,6 +435,14 @@
               <a class="btn yellow" href="#transparence">Lire la déclaration de transparence</a>
             </div>
           </div>
+        </div>
+
+        <!-- ===== La porte : un appel à l'action clair après les versions ===== -->
+        <div class="cta-block">
+          <h3>Prête ou prêt à l'essayer en classe?</h3>
+          <p>La démo est la version autonome complète — les 854 activités et les 22 jeux — jouable tout de suite, sans compte et sans installation. La version connectée arrive plus tard; on l'annoncera ici et sur Instagram (@twoteachersmake) quand elle sera prête, pas avant.</p>
+          <!-- Le bouton mène à la page de jeu du site, où l'app autonome est intégrée. -->
+          <a class="btn primary" href="jouer/">▶ Jouer à la démo — gratuit</a>
         </div>
 
         <!-- Zone de soutien : le bouton Ko-fi vit ici, loin des boutons que les élèves touchent. -->

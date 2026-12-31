@@ -52,7 +52,7 @@
         --ink:#1c2440;       /* main text, deep navy */
         --muted:#57607e;     /* softer text for supporting lines */
         --teal:#0e7a68;      /* deeper teal so it stays readable on white */
-        --yellow:#b97f06;    /* deeper amber so it stays readable on white */
+        --yellow:#8f6204;    /* deeper amber so it stays readable on white */
         --spark:#e79d00;      /* logo sparkle colour on light backgrounds */
         color-scheme:light;  /* scrollbars and controls match the light theme */
       }
@@ -68,12 +68,28 @@
       /* Centred content column, never wider than 640px. */
       main{width:100%; max-width:640px; text-align:center}
       /* Top row holds the theme toggle, pushed to the right. */
-      .topbar{display:flex; justify-content:flex-end; margin-bottom:24px}
+      .topbar{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:24px}
+      /* Skip link: hidden off the top until a keyboard user tabs to it, then it appears. */
+      .skip-link{position:absolute; left:16px; top:-60px; z-index:30; background:var(--panel); color:var(--ink); border:1px solid var(--panel2); border-radius:999px; padding:10px 16px; font-weight:700; text-decoration:none; transition:top .15s ease}
+      .skip-link:focus{top:12px}
+      /* Visible keyboard focus on interactive elements (WCAG). */
+      a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--teal); outline-offset:2px}
       /* The toggle is a quiet pill button in panel colours. */
       .theme-toggle{
         background:var(--panel); color:var(--ink); border:1px solid var(--panel2);
         border-radius:999px; padding:6px 14px; font:inherit; font-size:.9rem; cursor:pointer;
       }
+      /* The navigation bar: logo home-link, page links, then the theme toggle. */
+      .brand-home{display:inline-flex; text-decoration:none}
+      /* The logo inside the bar: 42px wide, crisp at any size. */
+      .brand-home svg{width:42px; height:auto; display:block}
+      /* The link row: pushes itself to the right, wraps under on narrow screens. */
+      .sitenav{display:flex; flex-wrap:wrap; gap:2px; margin-left:auto}
+      /* One nav link: quiet pill, soft text colour. */
+      .sitenav a{color:var(--muted); text-decoration:none; font-weight:700; font-size:.95rem; padding:8px 11px; border-radius:999px}
+      /* Hover and the current page's link: panel fill, full-strength text. */
+      .sitenav a:hover{background:var(--panel); color:var(--ink)}
+      .sitenav a.current{background:var(--panel); color:var(--ink)}
       /* The wordmark: the name itself is the whole identity (brand kit rule). */
       h1{
         font-family:"Baloo 2",system-ui,sans-serif; font-weight:800;
@@ -84,7 +100,9 @@
       /* Tagline under the wordmark, in the softer text colour. */
       .tagline{color:var(--muted); font-size:1.1rem; margin:0 0 8px}
       /* One plain sentence about who we are — anonymous, per the brand rules. */
-      .about{color:var(--muted); margin:0 0 36px}
+      .about{color:var(--muted); margin:0 0 10px}
+      /* The three reassurances a teacher looks for first, right under the intro. */
+      .reassure{color:var(--ink); font-weight:700; margin:0 0 36px}
       /* Product cards stack vertically with breathing room. */
       .cards{display:flex; flex-direction:column; gap:16px; text-align:left}
       /* One product card: panel fill, soft border, rounded corners. */
@@ -108,11 +126,20 @@
     </style>
   </head>
   <body>
-    <main>
-      <!-- Top row: the dark/light toggle lives here. -->
-      <div class="topbar">
+    <!-- Skip link: lets keyboard and screen-reader users jump past the navigation. -->
+    <a class="skip-link" href="#content">Skip to content</a>
+    <main id="content">
+      <!-- Navigation bar: logo home-link, page links, dark/light toggle. -->
+      <header class="topbar">
+        <a class="brand-home" href="./" aria-label="Two Teachers Make — home"><svg viewBox="0 0 240 150" aria-hidden="true" focusable="false"><path fill="#35c4ae" d="M28 42 C58 24 94 28 116 56 L116 116 C94 92 58 86 28 98 Z"/><path fill="#ffc93c" d="M212 42 C182 24 146 28 124 56 L124 116 C146 92 182 86 212 98 Z"/><path fill="var(--spark)" d="M120 2 C123.5 16 129.5 22 143 26 C129.5 30 123.5 36 120 50 C116.5 36 110.5 30 97 26 C110.5 22 116.5 16 120 2 Z"/></svg></a>
+        <nav class="sitenav" aria-label="Site">
+          <a href="games/">Small Games</a>
+          <a href="joueprends/">Joueprends</a>
+          <a href="process/">How We Make Things</a>
+          <a href="about/">Who We Are</a>
+        </nav>
         <button class="theme-toggle" id="themeToggle" type="button">☀ Light mode</button>
-      </div>
+      </header>
 
       <!-- The brand mark: an open book (teal + yellow pages) with a sparkle,
            rebuilt as inline vector code so it stays crisp at any size. -->
@@ -128,12 +155,14 @@
       <h1>Two Teachers <span class="accent">Make</span></h1>
       <p class="tagline">Two teachers. Real classrooms. Things that had to work.</p>
       <p class="about">Games and tools for French Immersion and ELL classrooms — made for our classes first, shared for yours.</p>
+      <!-- First-screen answers: price, accounts, data — the questions teachers ask before anything else. -->
+      <p class="reassure">Free or pay-what-you-want · No student accounts · Student data stays in your own Google account</p>
 
       <div class="cards">
         <!-- Joueprends: the first product page, live at /joueprends/ on this site. -->
         <a class="card" href="joueprends/">
           <h2><span class="jp">Joueprends</span></h2>
-          <p>« Apprendre en jouant » — a classroom arcade of short French games for grades 6 to 8, aligned with the BC curriculum. Honest version: often multiple choice with a costume kids actually like, and typing games too.</p>
+          <p>« Apprendre en jouant » — a free classroom arcade of short French games for grades 6 to 8, aligned with the BC curriculum. Honest version: often multiple choice with a costume kids actually like, and typing games too.</p>
         </a>
         <!-- Small Games: the shelf of short browser games, live at /games/ on this site. -->
         <a class="card" href="games/">

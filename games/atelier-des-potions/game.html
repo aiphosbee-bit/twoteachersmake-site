@@ -54,6 +54,24 @@
   #bar { display: flex; gap: 10px; align-items: center; padding-top: 8px; flex-wrap: wrap; }
   #bar span { font-size: 14px; color: #bbb; }
 </style>
+
+<style>
+  /* ===== SITE FIT OVERRIDE — twoteachersmake.ca copy only =====
+     This block is NOT in the game's own source file; it exists only in the copy
+     hosted on this website. It caps the game's width by the height of the window
+     it sits in, so the whole stage plus its control bar fit on screen at once
+     instead of running past the bottom and forcing a scroll.
+     1.7917 is the stage's shape: 1376 wide / 768 tall. 170px is reserved for the
+     control bar under the stage (it wraps to two rows, about 135px) plus padding. */
+  #wrap { width: min(1376px, 100%, calc((100vh - 170px) * 1.7917)); }   /* vh first: works everywhere */
+  #wrap { width: min(1376px, 100%, calc((100dvh - 170px) * 1.7917)); }  /* dvh second: tracks mobile browser bars where supported */
+  /* Menu compaction (site copy only): tighter spacing so the title, instructions,
+     difficulty buttons and appearance picker fit inside the stage more often.
+     The menu still scrolls inside itself on short screens — that part is the game's own design. */
+  .overlay { gap: 8px; padding: 18px 20px; }
+  .overlay h1 { font-size: clamp(24px, 3.6vw, 42px); }
+  #avatarPreview { width: 80px; height: 107px; }
+</style>
 </head>
 <body>
 <div id="wrap">
@@ -82,6 +100,8 @@
           <label>Chapeau <select id="avHat"></select></label>
           <div id="avPresets"></div>
         </div>
+      </div>
+      <!-- (Site copy fix: the avatar box was never closed in the source file, which pushed the control bar inside the stage. One closing tag added here.) -->
       <p class="note hidden" id="auditNote">Clauses corrigées selon l’audit du 2026-12-30 (chanter, danser, jouer, grandir, entendre, verser, aller, réussir).</p>
     </div>
     <!-- Mini-lesson overlay: the conjugation cheat-sheet (Joueprends rule: a mini-leçon with every pack) -->
