@@ -1,0 +1,80 @@
+<!doctype html>
+<!-- Joueprends — page « Jouer » (édition autonome / Standalone).
+     Lives at twoteachersmake.ca/joueprends/jouer/. The game itself runs on
+     Google Apps Script; this page embeds it in a frame so the address bar
+     shows our own clean URL instead of the long script.google.com one.
+     One self-contained page: styling in <style>, the frame at the end of body. -->
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Scale correctly on phones and respect notches/safe areas. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- Deep navy theme, matching the Joueprends app and info page. -->
+    <meta name="color-scheme" content="dark" />
+    <!-- Empty inline icon: stops the browser hunting for /favicon.ico elsewhere. -->
+    <link rel="icon" href="data:," />
+    <title>Jouer — Joueprends (édition autonome)</title>
+    <!-- Rounded display font + readable body font, loaded from Google Fonts. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+    <style>
+      /* ===== Palette reprise telle quelle de l'app Joueprends =====
+         Each --name line defines one colour, reused everywhere via var(--name). */
+      :root{
+        --bg:#141b34;        /* fond marine profond de l'app */
+        --panel:#1e2749;     /* fond des cartes */
+        --panel2:#27335f;    /* bordures et fonds secondaires */
+        --ink:#f2f4ff;       /* texte principal, presque blanc */
+        --muted:#aab3d6;     /* texte doux pour les lignes secondaires */
+        --yellow:#ffd93d;    /* jaune de la marque Joueprends */
+      }
+      /* Border-box everywhere so padding never widens elements past the screen. */
+      *{box-sizing:border-box}
+      /* The page is a full-height column: slim top bar, then the game frame. */
+      html,body{height:100%}
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:"Nunito",system-ui,sans-serif;
+        display:flex; flex-direction:column;
+      }
+      /* Slim top bar: back link on the left, edition name on the right. */
+      header{
+        display:flex; align-items:center; justify-content:space-between;
+        padding:10px 16px; background:var(--panel);
+        border-bottom:1px solid var(--panel2);
+      }
+      /* Back link returns to the Joueprends info page. */
+      header a{color:var(--ink); text-decoration:none; font-weight:700}
+      header a .jp{color:var(--yellow)}
+      /* Edition label in the softer colour. */
+      header span{color:var(--muted); font-size:.95rem}
+      /* The game frame fills every pixel left under the bar. */
+      iframe{
+        flex:1; width:100%; border:0; display:block; background:var(--bg);
+      }
+      /* Fallback line under the frame, only useful if the frame is blocked. */
+      .fallback{padding:8px 16px; color:var(--muted); font-size:.9rem; text-align:center}
+      .fallback a{color:var(--muted)}
+    </style>
+  </head>
+  <body>
+    <!-- Top bar: back to the info page; the game below is the Standalone edition. -->
+    <header>
+      <a href="../">← <span class="jp">Joueprends</span></a>
+      <span>Édition autonome</span>
+    </header>
+
+    <!-- The game itself, embedded from Google Apps Script.
+         The long script URL lives only here, in the frame source —
+         visitors see twoteachersmake.ca/joueprends/jouer/ in the address bar. -->
+    <iframe
+      src="https://script.google.com/macros/s/AKfycbwGMne8VLTAdHQx1E_LDBkKX3xtCpfRFlGHoC7gi7C-Qm6Da2Th-JafVcX_wP_CaarqQA/exec"
+      title="Joueprends — édition autonome"
+      allowfullscreen
+    ></iframe>
+
+    <!-- If a browser ever blocks the frame, this link opens the game directly. -->
+    <p class="fallback">Le jeu ne s'affiche pas ? <a href="https://script.google.com/macros/s/AKfycbwGMne8VLTAdHQx1E_LDBkKX3xtCpfRFlGHoC7gi7C-Qm6Da2Th-JafVcX_wP_CaarqQA/exec">Ouvrir le jeu directement</a>.</p>
+  </body>
+</html>
