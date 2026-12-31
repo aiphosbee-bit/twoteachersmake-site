@@ -54,6 +54,18 @@
   #bar { display: flex; gap: 10px; align-items: center; padding-top: 8px; flex-wrap: wrap; }
   #bar span { font-size: 14px; color: #bbb; }
 </style>
+
+<style>
+  /* ===== SITE FIT OVERRIDE — twoteachersmake.ca copy only =====
+     This block is NOT in the game's own source file; it exists only in the copy
+     hosted on this website. It caps the game's width by the height of the window
+     it sits in, so the whole stage plus its control bar fit on screen at once
+     instead of running past the bottom and forcing a scroll.
+     1.7917 is the stage's shape: 1376 wide / 768 tall. 96px is reserved for the
+     control bar under the stage plus the wrap's padding. */
+  #wrap { width: min(1376px, 100%, calc((100vh - 96px) * 1.7917)); }   /* vh first: works everywhere */
+  #wrap { width: min(1376px, 100%, calc((100dvh - 96px) * 1.7917)); }  /* dvh second: tracks mobile browser bars where supported */
+</style>
 </head>
 <body>
 <div id="wrap">
