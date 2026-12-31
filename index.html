@@ -1,23 +1,36 @@
 <!doctype html>
 <!-- Two Teachers Make — brand homepage at the root of twoteachersmake.ca.
-     One self-contained page, no server: all styling lives in <style> below.
-     Plain text wordmark only, per the brand kit — no logo characters, no mascots. -->
-<html lang="en">
+     One self-contained page, no server: styling in <style>, theme script in <head>,
+     toggle script at the end of <body>. Plain text wordmark only, per the brand kit. -->
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <!-- Scale correctly on phones and respect notches/safe areas. -->
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <!-- The brand pages use a deep navy theme, matching the Joueprends page. -->
-    <meta name="color-scheme" content="dark" />
+    <!-- This page supports both dark and light themes (see the theme script below). -->
+    <meta name="color-scheme" content="dark light" />
     <!-- Empty inline icon: stops the browser hunting for /favicon.ico elsewhere. -->
     <link rel="icon" href="data:," />
     <title>Two Teachers Make — Things that had to work</title>
+    <!-- Apply the saved theme (or the system preference) before anything paints,
+         so visitors never see a flash of the wrong colours. -->
+    <script>
+      (function () { // wrap everything in a function so nothing leaks into the page
+        var saved = null; // will hold the visitor's saved choice, if any
+        try { saved = localStorage.getItem("ttm-theme"); } catch (e) { saved = null; } // storage can be blocked; fail quietly
+        var theme = saved; // start from the saved choice
+        if (!theme) { // no saved choice yet: follow the visitor's system setting
+          theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"; // light system -> light, otherwise dark
+        }
+        document.documentElement.setAttribute("data-theme", theme); // stamp the choice on <html> so the CSS can use it
+      })(); // run immediately
+    </script>
     <!-- Rounded display font + readable body font, loaded from Google Fonts. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
     <style>
-      /* ===== Palette shared with the Joueprends page =====
+      /* ===== Dark palette (the default) =====
          Each --name line defines one colour, reused everywhere via var(--name). */
       :root{
         --bg:#141b34;        /* deep navy page background */
@@ -27,18 +40,38 @@
         --muted:#aab3d6;     /* softer text for supporting lines */
         --teal:#3fd9c0;      /* brand teal accent */
         --yellow:#ffd93d;    /* brand yellow accent */
+        color-scheme:dark;   /* scrollbars and controls match the dark theme */
+      }
+      /* ===== Light palette =====
+         Same variable names, warm-paper values, applied when data-theme is light. */
+      html[data-theme="light"]{
+        --bg:#f6f3ec;        /* warm paper background */
+        --panel:#ffffff;     /* card background */
+        --panel2:#e3ddcd;    /* card borders and secondary fills */
+        --ink:#1c2440;       /* main text, deep navy */
+        --muted:#57607e;     /* softer text for supporting lines */
+        --teal:#0e7a68;      /* deeper teal so it stays readable on white */
+        --yellow:#b97f06;    /* deeper amber so it stays readable on white */
+        color-scheme:light;  /* scrollbars and controls match the light theme */
       }
       /* Border-box everywhere so padding never widens elements past the screen. */
       *{box-sizing:border-box}
-      /* Page body: navy, centred column, comfortable padding. */
+      /* Page body: themed background, centred column, comfortable padding. */
       body{
         margin:0; background:var(--bg); color:var(--ink);
         font-family:"Nunito",system-ui,sans-serif;
         min-height:100vh; display:flex; flex-direction:column; align-items:center;
-        padding:48px 20px 40px;
+        padding:24px 20px 40px;
       }
       /* Centred content column, never wider than 640px. */
       main{width:100%; max-width:640px; text-align:center}
+      /* Top row holds the theme toggle, pushed to the right. */
+      .topbar{display:flex; justify-content:flex-end; margin-bottom:24px}
+      /* The toggle is a quiet pill button in panel colours. */
+      .theme-toggle{
+        background:var(--panel); color:var(--ink); border:1px solid var(--panel2);
+        border-radius:999px; padding:6px 14px; font:inherit; font-size:.9rem; cursor:pointer;
+      }
       /* The wordmark: the name itself is the whole identity (brand kit rule). */
       h1{
         font-family:"Baloo 2",system-ui,sans-serif; font-weight:800;
@@ -67,10 +100,16 @@
       .card.soon{border-style:dashed; opacity:.85}
       /* Footer line: small, soft, honest. */
       footer{margin-top:40px; color:var(--muted); font-size:.9rem; text-align:center}
+      footer a{color:var(--muted)}
     </style>
   </head>
   <body>
     <main>
+      <!-- Top row: the dark/light toggle lives here. -->
+      <div class="topbar">
+        <button class="theme-toggle" id="themeToggle" type="button">☀ Light mode</button>
+      </div>
+
       <!-- Wordmark and tagline — the same words as our social bios. -->
       <h1>Two Teachers <span class="accent">Make</span></h1>
       <p class="tagline">Two teachers. Real classrooms. Things that had to work.</p>
@@ -90,8 +129,26 @@
       </div>
 
       <footer>
-        <p><a href="process/" style="color:var(--muted)">How we make things</a> · Find us on Ko-fi and Instagram as @twoteachersmake.</p>
+        <p><a href="process/">How we make things</a> · <a href="about/">Who we are</a><br />Find us on Ko-fi and Instagram as @twoteachersmake.</p>
       </footer>
     </main>
+
+    <!-- Theme toggle wiring: flip the theme, remember the choice for next time. -->
+    <script>
+      (function () { // keep the wiring in its own little world
+        var btn = document.getElementById("themeToggle"); // find the toggle button
+        function label() { // set the button's words from the current theme
+          var dark = document.documentElement.getAttribute("data-theme") !== "light"; // true while we are in dark mode
+          btn.textContent = dark ? "☀ Light mode" : "☾ Dark mode"; // the button offers the OTHER mode
+        }
+        label(); // set the right words on first load
+        btn.addEventListener("click", function () { // when the button is clicked...
+          var next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light"; // pick the opposite theme
+          document.documentElement.setAttribute("data-theme", next); // apply it
+          try { localStorage.setItem("ttm-theme", next); } catch (e) {} // remember it for the next visit; ignore storage errors
+          label(); // refresh the button's words
+        }); // end of click wiring
+      })(); // run immediately
+    </script>
   </body>
 </html>

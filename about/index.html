@@ -1,0 +1,164 @@
+<!doctype html>
+<!-- Two Teachers Make — "Who we are" page.
+     Lives at twoteachersmake.ca/about/. Deliberately anonymous, per the brand
+     rules: no real names, no faces, no places. One self-contained page:
+     styling in <style>, theme script in <head>, toggle script at the end of <body>. -->
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Scale correctly on phones and respect notches/safe areas. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- This page supports both dark and light themes (see the theme script below). -->
+    <meta name="color-scheme" content="dark light" />
+    <!-- Empty inline icon: stops the browser hunting for /favicon.ico elsewhere. -->
+    <link rel="icon" href="data:," />
+    <title>Who We Are — Two Teachers Make</title>
+    <!-- Apply the saved theme (or the system preference) before anything paints,
+         so visitors never see a flash of the wrong colours. -->
+    <script>
+      (function () { // wrap everything in a function so nothing leaks into the page
+        var saved = null; // will hold the visitor's saved choice, if any
+        try { saved = localStorage.getItem("ttm-theme"); } catch (e) { saved = null; } // storage can be blocked; fail quietly
+        var theme = saved; // start from the saved choice
+        if (!theme) { // no saved choice yet: follow the visitor's system setting
+          theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"; // light system -> light, otherwise dark
+        }
+        document.documentElement.setAttribute("data-theme", theme); // stamp the choice on <html> so the CSS can use it
+      })(); // run immediately
+    </script>
+    <!-- Rounded display font + readable body font, loaded from Google Fonts. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+    <style>
+      /* ===== Dark palette (the default) =====
+         Each --name line defines one colour, reused everywhere via var(--name). */
+      :root{
+        --bg:#141b34;        /* deep navy page background */
+        --panel:#1e2749;     /* card background */
+        --panel2:#27335f;    /* card borders and secondary fills */
+        --ink:#f2f4ff;       /* main text, near-white */
+        --muted:#aab3d6;     /* softer text for supporting lines */
+        --teal:#3fd9c0;      /* brand teal accent */
+        --yellow:#ffd93d;    /* brand yellow accent */
+        color-scheme:dark;   /* scrollbars and controls match the dark theme */
+      }
+      /* ===== Light palette =====
+         Same variable names, warm-paper values, applied when data-theme is light. */
+      html[data-theme="light"]{
+        --bg:#f6f3ec;        /* warm paper background */
+        --panel:#ffffff;     /* card background */
+        --panel2:#e3ddcd;    /* card borders and secondary fills */
+        --ink:#1c2440;       /* main text, deep navy */
+        --muted:#57607e;     /* softer text for supporting lines */
+        --teal:#0e7a68;      /* deeper teal so it stays readable on white */
+        --yellow:#b97f06;    /* deeper amber so it stays readable on white */
+        color-scheme:light;  /* scrollbars and controls match the light theme */
+      }
+      /* Border-box everywhere so padding never widens elements past the screen. */
+      *{box-sizing:border-box}
+      /* Page body: themed background, centred column, comfortable padding. */
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:"Nunito",system-ui,sans-serif;
+        min-height:100vh; display:flex; flex-direction:column; align-items:center;
+        padding:24px 20px 40px;
+      }
+      /* Centred content column, never wider than 640px. */
+      main{width:100%; max-width:640px}
+      /* Top row: back link on the left, theme toggle on the right. */
+      .topbar{display:flex; justify-content:space-between; align-items:center; margin-bottom:8px}
+      /* Back link to the homepage, in the softer colour. */
+      .back{color:var(--muted); text-decoration:none; font-size:.95rem}
+      /* The toggle is a quiet pill button in panel colours. */
+      .theme-toggle{
+        background:var(--panel); color:var(--ink); border:1px solid var(--panel2);
+        border-radius:999px; padding:6px 14px; font:inherit; font-size:.9rem; cursor:pointer;
+      }
+      /* Page title in the display font. */
+      h1{
+        font-family:"Baloo 2",system-ui,sans-serif; font-weight:800;
+        font-size:clamp(1.9rem,6vw,2.6rem); line-height:1.15; margin:14px 0 10px;
+      }
+      /* Teal accent on one word of the title, as on the other pages. */
+      h1 .accent{color:var(--teal)}
+      /* Opening line under the title. */
+      .intro{color:var(--muted); margin:0 0 32px}
+      /* The sections stack vertically with breathing room. */
+      .sections{display:flex; flex-direction:column; gap:16px}
+      /* One section card: panel fill, soft border, rounded corners. */
+      .section{
+        background:var(--panel); border:1px solid var(--panel2); border-radius:16px;
+        padding:20px 22px;
+      }
+      /* Section heading in the display font. */
+      .section h2{font-family:"Baloo 2",system-ui,sans-serif; margin:0 0 6px; font-size:1.3rem}
+      /* Section body text in the softer colour. */
+      .section p{color:var(--muted); margin:0}
+      /* Footer line: small, soft, honest. */
+      footer{margin-top:40px; color:var(--muted); font-size:.9rem; text-align:center}
+      footer a{color:var(--muted)}
+    </style>
+  </head>
+  <body>
+    <main>
+      <!-- Top row: back link on the left, dark/light toggle on the right. -->
+      <div class="topbar">
+        <a class="back" href="../">← Two Teachers Make</a>
+        <button class="theme-toggle" id="themeToggle" type="button">☀ Light mode</button>
+      </div>
+
+      <!-- Title and the short version. -->
+      <h1>Who <span class="accent">we</span> are</h1>
+      <p class="intro">Two practising teachers, one shared habit: when the resource we need doesn't exist, we make it.</p>
+
+      <div class="sections">
+        <!-- Who the two teachers are — roles only, nothing identifying. -->
+        <div class="section">
+          <h2>Two teachers, two classrooms</h2>
+          <p>One of us teaches French Immersion; the other works with English language learners. Between us we cover a lot of the same frustrations every teacher knows: prep that eats evenings, practice activities that bore the kids in front of us, and tools that almost fit but don't.</p>
+        </div>
+
+        <!-- What comes out of those classrooms. -->
+        <div class="section">
+          <h2>What we make</h2>
+          <p>Games and tools for French Immersion and ELL classrooms — built for our own students first, tested at our own desks, and shared only when they have earned it in a real room. If it wouldn't survive a Tuesday afternoon class, it doesn't go out.</p>
+        </div>
+
+        <!-- Why the brand is anonymous — said plainly, on purpose. -->
+        <div class="section">
+          <h2>Why you won't find our names here</h2>
+          <p>That part is deliberate. Our students' privacy matters more than our credit, our schools never signed up to be part of a brand, and honestly the work should stand on whether it helps in your classroom — not on who made it. So: no names, no faces, no personal socials. Just the two of us, and the things we make.</p>
+        </div>
+
+        <!-- How to reach the brand — channels only, no personal contact details. -->
+        <div class="section">
+          <h2>Say hello</h2>
+          <p>Feedback about content, level, or errors is genuinely welcome — it makes the next version better. You can reach the brand (not our personal accounts) on Ko-fi and Instagram as @twoteachersmake.</p>
+        </div>
+      </div>
+
+      <footer>
+        <p><a href="../">Two Teachers Make</a> · <a href="../process/">How we make things</a><br />Find us on Ko-fi and Instagram as @twoteachersmake.</p>
+      </footer>
+    </main>
+
+    <!-- Theme toggle wiring: flip the theme, remember the choice for next time. -->
+    <script>
+      (function () { // keep the wiring in its own little world
+        var btn = document.getElementById("themeToggle"); // find the toggle button
+        function label() { // set the button's words from the current theme
+          var dark = document.documentElement.getAttribute("data-theme") !== "light"; // true while we are in dark mode
+          btn.textContent = dark ? "☀ Light mode" : "☾ Dark mode"; // the button offers the OTHER mode
+        }
+        label(); // set the right words on first load
+        btn.addEventListener("click", function () { // when the button is clicked...
+          var next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light"; // pick the opposite theme
+          document.documentElement.setAttribute("data-theme", next); // apply it
+          try { localStorage.setItem("ttm-theme", next); } catch (e) {} // remember it for the next visit; ignore storage errors
+          label(); // refresh the button's words
+        }); // end of click wiring
+      })(); // run immediately
+    </script>
+  </body>
+</html>
