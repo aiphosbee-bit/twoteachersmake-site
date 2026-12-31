@@ -27,6 +27,7 @@
         --panel2:#27335f;    /* bordures et fonds secondaires */
         --ink:#f2f4ff;       /* texte principal, presque blanc */
         --muted:#aab3d6;     /* texte doux pour les lignes secondaires */
+        --teal:#3fd9c0;
         --yellow:#ffd93d;    /* jaune de la marque Joueprends */
       }
       /* Border-box everywhere so padding never widens elements past the screen. */
@@ -40,12 +41,12 @@
       }
       /* Slim top bar: back link on the left, edition name on the right. */
       header{
-        display:flex; align-items:center; justify-content:space-between;
+        display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; flex:none;
         padding:10px 16px; background:var(--panel);
         border-bottom:1px solid var(--panel2);
       }
       /* Back link returns to the Joueprends info page. */
-      header a{color:var(--ink); text-decoration:none; font-weight:700}
+      header a{color:var(--ink); text-decoration:none; font-weight:700; display:inline-flex; align-items:center; gap:.25em; min-height:36px; min-width:24px}
       header a .jp{color:var(--yellow)}
       /* Edition label in the softer colour. */
       header span{color:var(--muted); font-size:.95rem}
@@ -53,9 +54,11 @@
       iframe{
         flex:1; width:100%; border:0; display:block; background:var(--bg);
       }
-      /* Fallback line under the frame, only useful if the frame is blocked. */
-      .fallback{padding:8px 16px; color:var(--muted); font-size:.9rem; text-align:center}
-      .fallback a{color:var(--muted)}
+      /* Direct play link stays visible above the frame, including if it is blocked. */
+      .fallback{margin:0; flex:none; padding:8px 16px; color:var(--muted); font-size:.9rem; text-align:center}
+      .fallback a{color:var(--muted); display:inline-flex; align-items:center; min-height:24px; min-width:24px}
+      a:focus-visible{outline:3px solid var(--teal); outline-offset:3px}
+      main{display:flex; flex:1; min-height:0; flex-direction:column}
     </style>
   </head>
   <body>
@@ -65,6 +68,10 @@
       <span>Édition autonome</span>
     </header>
 
+    <main>
+    <!-- If a browser ever blocks the frame, this link opens the game directly. -->
+    <p class="fallback">Le jeu ne s'affiche pas ? <a href="https://script.google.com/macros/s/AKfycbwGMne8VLTAdHQx1E_LDBkKX3xtCpfRFlGHoC7gi7C-Qm6Da2Th-JafVcX_wP_CaarqQA/exec">Ouvrir le jeu directement</a>.</p>
+
     <!-- The game itself, embedded from Google Apps Script.
          The long script URL lives only here, in the frame source —
          visitors see twoteachersmake.ca/joueprends/jouer/ in the address bar. -->
@@ -73,8 +80,7 @@
       title="Joueprends — édition autonome"
       allowfullscreen
     ></iframe>
+    </main>
 
-    <!-- If a browser ever blocks the frame, this link opens the game directly. -->
-    <p class="fallback">Le jeu ne s'affiche pas ? <a href="https://script.google.com/macros/s/AKfycbwGMne8VLTAdHQx1E_LDBkKX3xtCpfRFlGHoC7gi7C-Qm6Da2Th-JafVcX_wP_CaarqQA/exec">Ouvrir le jeu directement</a>.</p>
   </body>
 </html>
