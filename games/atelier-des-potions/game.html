@@ -126,7 +126,6 @@
           <div id="avPresets"></div>
         </div>
       </div>
-      <!-- (Site copy fix: the avatar box was never closed in the source file, which pushed the control bar inside the stage. One closing tag added here.) -->
       <p class="note hidden" id="auditNote">Clauses corrigées selon l’audit du 2026-12-30 (chanter, danser, jouer, grandir, entendre, verser, aller, réussir).</p>
     </div>
     <!-- Mini-lesson overlay: the conjugation cheat-sheet (Joueprends rule: a mini-leçon with every pack) -->
@@ -157,6 +156,7 @@
     <button id="btnLesson">📖 Mini-leçon</button>
     <button id="btnHint" title="Pendant la partie : révèle l’indice tout de suite, si tu as assez d’or.">💡 Indice · 30 or</button>
     <button id="btnPatience" title="Pendant la partie : donne plus de patience au client, si tu as assez d’or.">⏳ Patience +15 s · 50 or</button>
+    <button id="btnQuit" title="Terminer la partie et voir le résumé (ton or est déjà dans le Trésor).">🏁 Terminer</button>
     <span>Glisse une fiole dans le chaudron, ou clique-la pour la verser.</span>
     <span id="devBar" class="hidden"><button id="toggleLabels">Étiquettes art : non</button> <button id="toggleSlots">Zones (contentBox) : non</button> <span>Les rectangles magenta = art à porter</span></span>
   </div>
@@ -5644,7 +5644,7 @@ function distractorsMoyen(answer, verb, tense, pron) {
   if (tense === 'present') { for (const t of shuffle(verb.traps[pron.key] || [])) add(t); for (const f of shuffle(Object.values(verb.forms))) add(f); } // traps first, then forms
   else if (tense === 'futur') { for (const f of shuffle(Object.values(verb.futur))) add(f); add(verb.forms[pron.key]); } // same-tense forms, then présent trap
   else if (tense === 'imparfait') { for (const f of shuffle(Object.values(verb.imparfait))) add(f); add(verb.forms[pron.key]); } // same-tense forms, then présent trap
-  else { if (pron.feminine && verb.auxiliary === 'être') { const masc = PRONOUNS.find(p => p.key === pron.key && p.plural === pron.plural && !p.feminine); if (masc) add(conjugate(verb, 'passe_compose', masc)); } // feminine être order: the head-on masculine form (« sommes allés » vs « sommes allées ») is GUARANTEED as a trap, not left to chance (2026-12-30)
+  else { if (pron.feminine && verb.auxiliary === 'être') { const masc = PRONOUNS.find(p => p.key === pron.key && p.plural === pron.plural && !p.feminine); if (masc) add(conjugate(verb, 'passe_compose', masc)); } // feminine être order: the head-on masculine form (« sommes allés » vs « sommes allées ») is GUARANTEED as a trap, not left to chance (design decision, 2026-12-30)
     for (const op of shuffle(PRONOUNS.filter(p => p.display !== pron.display))) { add(conjugate(verb, 'passe_compose', op)); if (chosen.length >= 2) break; } } // PC: other subjects BY DISPLAY (not key) so elle gets il's un-agreed form as a trap — matches the fixed conjugations.ts
   for (const f of shuffle(Object.values(verb.forms))) add(f);                       // fallback: any other form
   while (chosen.length < 2) chosen.push(answer + 's');                              // last-resort filler
@@ -5796,7 +5796,7 @@ function clickJar(slotIdx) {
     S.phase = 'dropping'; beep(660, 0.12, 'sine', 0.05);                                      // dropping phase + a small confirm sound
   } else {                                                                                    // wrong jar: shake it, −3 s, floating text
     jar.shake = 0.42;                                                                             // the jar shakes either way
-    if (S.customer.mode === 'wait') { S.timeLeft = Math.max(0, S.timeLeft - RULES.wrongJarSec); addText(SLOTS.shelfCols[slotIdx % 4], SLOTS.shelfRows[Math.floor(slotIdx / 4)].plankY - 80, '−' + RULES.wrongJarSec + ' s', jar.isTrap ? 'Presque !' : 'Mauvais bocal', '#c0392b', 26); } // the −3 s penalty (and its text) only once the customer has arrived — no unfair penalty during walk-in
+    if (S.customer.mode === 'wait') { const charged = jar.penAt !== undefined && S.elapsed - jar.penAt < 1; if (!charged) { S.timeLeft = Math.max(0, S.timeLeft - RULES.wrongJarSec); jar.penAt = S.elapsed; } addText(SLOTS.shelfCols[slotIdx % 4], SLOTS.shelfRows[Math.floor(slotIdx / 4)].plankY - 80, charged ? '' : '−' + RULES.wrongJarSec + ' s', jar.isTrap ? 'Presque !' : 'Mauvais bocal', '#c0392b', 26); } // the −3 s penalty (and its text) only once the customer has arrived — and at most once per second per jar, so one double-tapped mistake never costs 6 s
     else addText(SLOTS.shelfCols[slotIdx % 4], SLOTS.shelfRows[Math.floor(slotIdx / 4)].plankY - 80, '', jar.isTrap ? 'Presque !' : 'Mauvais bocal', '#c0392b', 26); // during walk-in: feedback, no penalty
     beep(210, 0.14, 'triangle', 0.07, 145);                                                   // low error thud
     if (S.timeLeft <= 0) endGame();                                                           // the penalty can end the day
@@ -5891,9 +5891,9 @@ function endGame() {
   S.screen = 'ended';                                                                         // stop the simulation
   const best = Math.max(S.score, numOr0(safeGet('atelier_greyblock_best')));      // best gold, remembered on this device (corrupt value → 0, never NaN)
   safeSet('atelier_greyblock_best', best);                                       // save it
-  document.getElementById('endText').textContent = S.score + ' pièces d’or · ' + S.potions + ' potions · meilleure série ×' + S.bestStreak + ' · record : ' + best + ' or · Trésor : ' + S.treasure + ' or — ' + rankFor(S.treasure); // summary line, with the Trésor and rank
-  const tl = { present: 'Présent', futur: 'Futur', imparfait: 'Imparfait', passe_compose: 'Passé composé' }; // tense names for the snapshot
-  document.getElementById('endStats').textContent = Object.keys(S.stats).map(k => tl[k] + ' : ' + S.stats[k].orders + ' commandes, ' + S.stats[k].errors + ' erreur' + (S.stats[k].errors === 1 ? '' : 's')).join(' · '); // per-tense snapshot: what to re-teach on Monday
+  document.getElementById('endText').textContent = S.score + ' pièces d’or · ' + S.potions + ' potion' + (S.potions === 1 ? '' : 's') + ' · meilleure série ×' + S.bestStreak + ' · record : ' + best + ' or · Trésor : ' + S.treasure + ' or — ' + rankFor(S.treasure); // summary line, with the Trésor and rank
+  const tl = { present: 'Présent', futur: 'Futur simple', imparfait: 'Imparfait', passe_compose: 'Passé composé' }; // tense names for the snapshot
+  document.getElementById('endStats').textContent = Object.keys(S.stats).map(k => tl[k] + ' : ' + S.stats[k].orders + ' commande' + (S.stats[k].orders === 1 ? '' : 's') + ', ' + S.stats[k].errors + ' erreur' + (S.stats[k].errors === 1 ? '' : 's')).join(' · '); // per-tense snapshot: what to re-teach on Monday
   document.getElementById('end').classList.remove('hidden');                                  // show the end overlay
 }
 // update: advance the whole simulation by dt seconds.
@@ -5908,7 +5908,7 @@ function update(dt) {
   else if (c.mode === 'wait') {                                                               // waiting: patience drains
     if (S.hintPause > 0) S.hintPause -= dt;                                                           // a hint just appeared: patience is FROZEN while the student reads it
     else S.patience -= dt;                                                                            // otherwise, tick patience down
-    if (S.patience <= 0) { S.streak = 0; addText(c.x, SLOTS.customer.groundY - 380, 'Trop tard !', '', '#c0392b', 28); c.mode = 'leave'; beep(140, 0.25, 'sawtooth', 0.05, 90); } // out of patience: storm out
+    if (S.patience <= 0) { S.streak = 0; if (S.order && S.stats[S.order.tense]) S.stats[S.order.tense].errors++; addText(c.x, SLOTS.customer.groundY - 380, 'Trop tard !', '', '#c0392b', 28); c.mode = 'leave'; beep(140, 0.25, 'sawtooth', 0.05, 90); } // out of patience: storm out — and the timeout counts as an error in the snapshot, or it would flatter the student
   }
   else if (c.mode === 'celebrate') { c.timer -= dt; if (c.timer <= 0) c.mode = 'leave'; }      // celebrate briefly, then leave
   else if (c.mode === 'leave') { c.x += 300 * dt; if (c.x > 1560) customerGone(); }            // walk out to the right
@@ -6163,17 +6163,18 @@ cv.addEventListener('pointerup', e => {                                         
 });
 // Pause + mute: student-facing controls (bar buttons + P / M keys).
 function syncPauseBtn() { document.getElementById('btnPause').textContent = S.paused ? '▶ Reprendre' : '⏸ Pause'; } // label follows state
-function togglePause() { S.paused = !S.paused; syncPauseBtn(); } // flip pause and relabel
+function togglePause() { if (S.lessonOpen) return; S.paused = !S.paused; if (S.paused && typeof speechSynthesis !== 'undefined') speechSynthesis.cancel(); syncPauseBtn(); } // flip pause and relabel — never from behind the mini-leçon, and pausing stops any read-aloud in flight
 function toggleMute() { S.muted = !S.muted; document.getElementById('btnMute').textContent = S.muted ? '🔇 Son : non' : '🔊 Son : oui'; if (S.muted && typeof speechSynthesis !== 'undefined') speechSynthesis.cancel(); } // flip mute and relabel — and stop any reading already in progress
-document.getElementById('btnPause').addEventListener('click', togglePause);         // pause button
+document.getElementById('btnPause').addEventListener('click', togglePause);
+document.getElementById('btnQuit').addEventListener('click', () => { if (S.screen === 'playing') endGame(); }); // Terminer: end the run gracefully (summary + banked best) — the exit a substitute looks for on a shared Chromebook         // pause button
 document.getElementById('btnMute').addEventListener('click', toggleMute);           // mute button
 document.getElementById('btnHint').addEventListener('click', buyHint);              // spend gold on a hint
 document.getElementById('btnPatience').addEventListener('click', buyPatience);      // spend gold on patience
 // refreshShopButtons: the two purchase buttons enable only when they'd actually do something (called every frame; cheap).
 function refreshShopButtons() {
   const hb = document.getElementById('btnHint'), pb = document.getElementById('btnPatience'); // the two buttons
-  hb.disabled = !(S.screen === 'playing' && S.phase === 'brew' && S.errors < RULES.errorsBeforeHint && S.score >= RULES.hintCost); // hint: brew phase, not yet shown, affordable
-  pb.disabled = !(S.screen === 'playing' && S.customer && S.customer.mode === 'wait' && (S.phase === 'search' || S.phase === 'brew') && S.score >= RULES.patienceCost && (S.maxPatience - S.patience) >= RULES.patienceBuySec); // patience: a waiting customer, affordable, AND enough headroom to gain the full +15 s (button dims otherwise)
+  hb.disabled = !(S.screen === 'playing' && !S.paused && !S.lessonOpen && S.phase === 'brew' && S.errors < RULES.errorsBeforeHint && S.score >= RULES.hintCost); // hint: brew phase, not yet shown, affordable
+  pb.disabled = !(S.screen === 'playing' && !S.paused && !S.lessonOpen && S.customer && S.customer.mode === 'wait' && (S.phase === 'search' || S.phase === 'brew') && S.score >= RULES.patienceCost && (S.maxPatience - S.patience) >= RULES.patienceBuySec); // patience: a waiting customer, affordable, AND enough headroom to gain the full +15 s (button dims otherwise)
   hb.style.opacity = hb.disabled ? 0.45 : 1; pb.style.opacity = pb.disabled ? 0.45 : 1; // dim when unusable
   if (S.screen === 'menu') { const tl = document.getElementById('treasureLine'); const tr = S.treasure; if (tl) tl.textContent = tr > 0 ? 'Trésor de l’atelier : ' + tr + ' or — rang : ' + rankFor(tr) : ''; } // menu shows the lifetime Trésor + rank
 }
