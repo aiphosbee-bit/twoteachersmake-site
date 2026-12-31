@@ -1,0 +1,119 @@
+<!doctype html>
+<!-- Two Teachers Make — "How we make things" process page.
+     Lives at twoteachersmake.ca/process/. One self-contained page, no server:
+     all styling is in <style> below. Modelled on the simple numbered-steps
+     shape of teacher.dev/process, in our own words and our own rules. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Scale correctly on phones and respect notches/safe areas. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- Deep navy theme, matching the rest of the site. -->
+    <meta name="color-scheme" content="dark" />
+    <!-- Empty inline icon: stops the browser hunting for /favicon.ico elsewhere. -->
+    <link rel="icon" href="data:," />
+    <title>How We Make Things — Two Teachers Make</title>
+    <!-- Rounded display font + readable body font, loaded from Google Fonts. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+    <style>
+      /* ===== Palette shared with the homepage =====
+         Each --name line defines one colour, reused everywhere via var(--name). */
+      :root{
+        --bg:#141b34;        /* deep navy page background */
+        --panel:#1e2749;     /* card background */
+        --panel2:#27335f;    /* card borders and secondary fills */
+        --ink:#f2f4ff;       /* main text, near-white */
+        --muted:#aab3d6;     /* softer text for supporting lines */
+        --teal:#3fd9c0;      /* brand teal accent */
+        --yellow:#ffd93d;    /* brand yellow accent */
+      }
+      /* Border-box everywhere so padding never widens elements past the screen. */
+      *{box-sizing:border-box}
+      /* Page body: navy, centred column, comfortable padding. */
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:"Nunito",system-ui,sans-serif;
+        min-height:100vh; display:flex; flex-direction:column; align-items:center;
+        padding:48px 20px 40px;
+      }
+      /* Centred content column, never wider than 640px. */
+      main{width:100%; max-width:640px}
+      /* Small link back to the homepage, in the softer colour. */
+      .back{color:var(--muted); text-decoration:none; font-size:.95rem}
+      /* Page title in the display font. */
+      h1{
+        font-family:"Baloo 2",system-ui,sans-serif; font-weight:800;
+        font-size:clamp(1.9rem,6vw,2.6rem); line-height:1.15; margin:14px 0 10px;
+      }
+      /* Teal accent on one word of the title, as on the homepage. */
+      h1 .accent{color:var(--teal)}
+      /* Opening line under the title. */
+      .intro{color:var(--muted); margin:0 0 32px}
+      /* The steps stack vertically with breathing room. */
+      .steps{display:flex; flex-direction:column; gap:16px}
+      /* One step card: panel fill, soft border, rounded corners. */
+      .step{
+        background:var(--panel); border:1px solid var(--panel2); border-radius:16px;
+        padding:20px 22px;
+      }
+      /* Step heading: number in teal, title in the display font. */
+      .step h2{font-family:"Baloo 2",system-ui,sans-serif; margin:0 0 6px; font-size:1.3rem}
+      .step h2 .num{color:var(--teal); margin-right:.4em}
+      /* Step body text in the softer colour. */
+      .step p{color:var(--muted); margin:0}
+      /* The AI line gets its own highlighted card — it is the point of the page. */
+      .step.key{border-color:var(--teal)}
+      /* Footer line: small, soft, honest. */
+      footer{margin-top:40px; color:var(--muted); font-size:.9rem; text-align:center}
+      footer a{color:var(--muted)}
+    </style>
+  </head>
+  <body>
+    <main>
+      <!-- Back link to the homepage. -->
+      <a class="back" href="../">← Two Teachers Make</a>
+
+      <!-- Title and the one-sentence version of the whole page. -->
+      <h1>How we <span class="accent">make</span> things</h1>
+      <p class="intro">Everything here starts as something one of us needed in our own classroom. This is the path it takes from there to you — including the part about AI, stated plainly.</p>
+
+      <div class="steps">
+        <!-- Step 1: real classroom problems only. -->
+        <div class="step">
+          <h2><span class="num">1.</span>It starts in a real classroom</h2>
+          <p>We are two practising teachers. Every game and tool here began as a problem in one of our own classes — prep that took too long, practice that didn't stick, a resource that didn't exist. If it doesn't genuinely help in our rooms first, it stops there.</p>
+        </div>
+
+        <!-- Step 2: the filter every idea has to pass. -->
+        <div class="step">
+          <h2><span class="num">2.</span>It has to pass our rules</h2>
+          <p>Before anything gets built, it must clear five checks: it doesn't put kids on screens more than the job needs; it doesn't create more work for teachers; it doesn't already exist; once built, it works without an AI connection; and it needs no account setup. Fail one, and we don't make it.</p>
+        </div>
+
+        <!-- Step 3: AI in the making, never in the product. The honesty step. -->
+        <div class="step key">
+          <h2><span class="num">3.</span>We build it — with AI help, openly</h2>
+          <p>We are teachers, not a software company, so we use AI tools to help us write code and draft materials. We direct that work, review what matters, test everything ourselves, and decide what ships — nothing goes out unexamined. And here is the line we draw: <strong>AI helps us make our products. There is no AI inside them.</strong> Nothing a student does in one of our games or tools is processed by AI, and our standalone tools collect no student data.</p>
+        </div>
+
+        <!-- Step 4: teacher testing before release. -->
+        <div class="step">
+          <h2><span class="num">4.</span>Teachers test it before you see it</h2>
+          <p>Products are played and used in real classrooms before release, and the details get checked the slow way — French proofread by a French Immersion teacher, answers verified, levels matched to curriculum. If students find it confusing, it gets fixed before it gets shared.</p>
+        </div>
+
+        <!-- Step 5: release and feedback. -->
+        <div class="step">
+          <h2><span class="num">5.</span>We share it, and we keep listening</h2>
+          <p>Finished work goes out through Gumroad and Ko-fi, priced for teachers because we are teachers. Feedback about content, level, or errors is genuinely welcome — it is how the next version gets better — and we say so on every product page.</p>
+        </div>
+      </div>
+
+      <footer>
+        <p><a href="../">Two Teachers Make</a> · Find us on Ko-fi and Instagram as @twoteachersmake.</p>
+      </footer>
+    </main>
+  </body>
+</html>
