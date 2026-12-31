@@ -69,6 +69,12 @@
       .logo{ font-size:28px; font-weight:800; letter-spacing:.5px; line-height:1; }
       .logo .j{ color:var(--yellow); }
       .logo .p{ color:var(--teal); }
+      /* Lien maison Two Teachers Make : le logo-livre ramène à la page d'accueil du site. */
+      .ttm-home{ display:inline-flex; align-items:center; gap:9px; text-decoration:none; padding-right:14px; border-right:1px solid var(--panel2); }
+      /* Le logo-livre lui-même : 40 px de large, hauteur automatique. */
+      .ttm-home svg{ width:40px; height:auto; display:block; }
+      /* Les mots « Two Teachers Make » à côté du logo, en texte doux. */
+      .ttm-home span{ font-family:"Nunito",system-ui,sans-serif; font-size:13px; font-weight:700; color:var(--muted); line-height:1.15; }
       /* Slogan en italique à côté du logo. */
       .tagline{ color:var(--muted); font-size:14px; font-style:italic; font-family:"Nunito",system-ui,sans-serif; }
       /* Pousse le menu complètement à droite. */
@@ -227,6 +233,11 @@
     <header>
       <div class="wrap bar">
         <!-- Mot-symbole : le J est jaune et le p est sarcelle, comme dans l'app. -->
+        <!-- Logo Two Teachers Make : ramène à la page d'accueil du site (../). -->
+        <a class="ttm-home" href="../" title="Two Teachers Make — retour à l'accueil">
+          <svg viewBox="0 0 240 150" aria-hidden="true" focusable="false"><path fill="#35c4ae" d="M28 42 C58 24 94 28 116 56 L116 116 C94 92 58 86 28 98 Z"/><path fill="#ffc93c" d="M212 42 C182 24 146 28 124 56 L124 116 C146 92 182 86 212 98 Z"/><path fill="#fdf6e0" d="M120 2 C123.5 16 129.5 22 143 26 C129.5 30 123.5 36 120 50 C116.5 36 110.5 30 97 26 C110.5 22 116.5 16 120 2 Z"/></svg>
+          <span>Two Teachers<br />Make</span>
+        </a>
         <span class="logo"><span class="j">J</span>oue<span class="p">p</span>rends</span>
         <span class="tagline">Apprendre en jouant</span>
         <span class="spacer"></span>

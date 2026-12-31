@@ -47,6 +47,8 @@
       /* Back link returns to the Joueprends info page. */
       header a{color:var(--ink); text-decoration:none; font-weight:700}
       header a .jp{color:var(--yellow)}
+      /* Lien maison Two Teachers Make : le petit logo-livre, à droite, ramène à l'accueil du site. */
+      .ttm-home svg{ width:34px; height:auto; display:block; }
       /* Edition label in the softer colour. */
       header span{color:var(--muted); font-size:.95rem}
       /* The game frame fills every pixel left under the bar. */
@@ -63,6 +65,8 @@
     <header>
       <a href="../">← <span class="jp">Joueprends</span></a>
       <span>Édition autonome</span>
+      <!-- Logo Two Teachers Make : ramène à la page d'accueil du site (../../). -->
+      <a class="ttm-home" href="../../" title="Two Teachers Make — retour à l'accueil"><svg viewBox="0 0 240 150" aria-hidden="true" focusable="false"><path fill="#35c4ae" d="M28 42 C58 24 94 28 116 56 L116 116 C94 92 58 86 28 98 Z"/><path fill="#ffc93c" d="M212 42 C182 24 146 28 124 56 L124 116 C146 92 182 86 212 98 Z"/><path fill="#fdf6e0" d="M120 2 C123.5 16 129.5 22 143 26 C129.5 30 123.5 36 120 50 C116.5 36 110.5 30 97 26 C110.5 22 116.5 16 120 2 Z"/></svg></a>
     </header>
 
     <!-- The game itself, embedded from Google Apps Script.
