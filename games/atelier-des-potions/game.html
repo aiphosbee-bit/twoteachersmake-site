@@ -71,6 +71,31 @@
   .overlay { gap: 8px; padding: 18px 20px; }
   .overlay h1 { font-size: clamp(24px, 3.6vw, 42px); }
   #avatarPreview { width: 80px; height: 107px; }
+
+  /* ===== Mobile (site copy only) =====
+     The stage keeps its landscape shape (1376 x 768) at every size — the scene is
+     drawn for it — so on a phone the fixes are about everything around the scene:
+     readable, tappable controls, no surprise zoom, and a bigger stage in landscape. */
+  @media (max-width: 760px) {
+    /* Dropdowns at 16px: smaller text makes iPhones auto-zoom the page on tap. */
+    select { font-size: 16px; }
+    /* The appearance picker wraps under the preview instead of squeezing sideways. */
+    #avatarBox { flex-wrap: wrap; justify-content: center; }
+    /* Tighter overlay padding so more of the menu fits the short portrait stage. */
+    .overlay { padding: 14px 12px; gap: 10px; }
+    /* Control-bar buttons keep a comfortable touch height, a little less wide. */
+    #bar { gap: 8px; }
+    #bar button { padding: 12px 16px; }
+    /* Less frame padding: every pixel goes to the stage on a small screen. */
+    #wrap { padding: 6px; }
+  }
+  /* Landscape phones (short screens): the control bar needs less room than the
+     170px reserved above, so give the difference back to the stage — it grows
+     about a fifth wider than with the desktop reserve. */
+  @media (max-height: 500px) {
+    #wrap { width: min(1376px, 100%, calc((100vh - 128px) * 1.7917)); }
+    #wrap { width: min(1376px, 100%, calc((100dvh - 128px) * 1.7917)); }
+  }
 </style>
 </head>
 <body>
