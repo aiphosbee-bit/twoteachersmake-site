@@ -53,7 +53,7 @@
         --ink:#1c2440;       /* main text, deep navy */
         --muted:#57607e;     /* softer text for supporting lines */
         --teal:#0e7a68;      /* deeper teal so it stays readable on white */
-        --yellow:#b97f06;    /* deeper amber so it stays readable on white */
+        --yellow:#8f6204;    /* deeper amber so it stays readable on white */
         --spark:#e79d00;      /* logo sparkle colour on light backgrounds */
         color-scheme:light;  /* scrollbars and controls match the light theme */
       }
@@ -70,6 +70,11 @@
       main{width:100%; max-width:640px}
       /* Top row: back link on the left, theme toggle on the right. */
       .topbar{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:24px}
+      /* Skip link: hidden off the top until a keyboard user tabs to it, then it appears. */
+      .skip-link{position:absolute; left:16px; top:-60px; z-index:30; background:var(--panel); color:var(--ink); border:1px solid var(--panel2); border-radius:999px; padding:10px 16px; font-weight:700; text-decoration:none; transition:top .15s ease}
+      .skip-link:focus{top:12px}
+      /* Visible keyboard focus on interactive elements (WCAG). */
+      a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--teal); outline-offset:2px}
       /* Back link to the homepage, in the softer colour. */
       .back{color:var(--muted); text-decoration:none; font-size:.95rem}
       /* The toggle is a quiet pill button in panel colours. */
@@ -116,9 +121,11 @@
     </style>
   </head>
   <body>
-    <main>
+    <!-- Skip link: lets keyboard and screen-reader users jump past the navigation. -->
+    <a class="skip-link" href="#content">Skip to content</a>
+    <main id="content">
       <!-- Navigation bar: logo home-link, page links, dark/light toggle. -->
-      <div class="topbar">
+      <header class="topbar">
         <a class="brand-home" href="../" aria-label="Two Teachers Make — home"><svg viewBox="0 0 240 150" aria-hidden="true" focusable="false"><path fill="#35c4ae" d="M28 42 C58 24 94 28 116 56 L116 116 C94 92 58 86 28 98 Z"/><path fill="#ffc93c" d="M212 42 C182 24 146 28 124 56 L124 116 C146 92 182 86 212 98 Z"/><path fill="var(--spark)" d="M120 2 C123.5 16 129.5 22 143 26 C129.5 30 123.5 36 120 50 C116.5 36 110.5 30 97 26 C110.5 22 116.5 16 120 2 Z"/></svg></a>
         <nav class="sitenav" aria-label="Site">
           <a href="../games/">Small Games</a>
@@ -127,7 +134,7 @@
           <a href="./" class="current" aria-current="page">Who We Are</a>
         </nav>
         <button class="theme-toggle" id="themeToggle" type="button">☀ Light mode</button>
-      </div>
+      </header>
 
       <!-- The brand mark: an open book (teal + yellow pages) with a sparkle,
            rebuilt as inline vector code so it stays crisp at any size. -->

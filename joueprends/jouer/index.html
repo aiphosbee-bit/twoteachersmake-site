@@ -39,6 +39,11 @@
         display:flex; flex-direction:column;
       }
       /* Slim top bar: back link on the left, edition name on the right. */
+      /* Lien d'évitement : invisible jusqu'au premier Tab, il mène droit au jeu. */
+      .skip-link{position:absolute; left:16px; top:-60px; z-index:30; background:var(--panel); color:var(--ink); border:1px solid var(--panel2); border-radius:999px; padding:10px 16px; font-weight:700; text-decoration:none; transition:top .15s ease}
+      .skip-link:focus{top:12px}
+      /* Focus clavier visible (WCAG). */
+      a:focus-visible{outline:2px solid var(--yellow); outline-offset:2px}
       header{
         display:flex; align-items:center; justify-content:space-between;
         padding:10px 16px; background:var(--panel);
@@ -61,18 +66,20 @@
     </style>
   </head>
   <body>
+    <!-- Lien d'évitement : sauter la barre pour aller droit au jeu. -->
+    <a class="skip-link" href="#game-frame">Aller au jeu</a>
     <!-- Top bar: back to the info page; the game below is the Standalone edition. -->
     <header>
       <a href="../">← <span class="jp">Joueprends</span></a>
       <span>Édition autonome</span>
       <!-- Logo Two Teachers Make : ramène à la page d'accueil du site (../../). -->
-      <a class="ttm-home" href="../../" title="Two Teachers Make — retour à l'accueil"><svg viewBox="0 0 240 150" aria-hidden="true" focusable="false"><path fill="#35c4ae" d="M28 42 C58 24 94 28 116 56 L116 116 C94 92 58 86 28 98 Z"/><path fill="#ffc93c" d="M212 42 C182 24 146 28 124 56 L124 116 C146 92 182 86 212 98 Z"/><path fill="#fdf6e0" d="M120 2 C123.5 16 129.5 22 143 26 C129.5 30 123.5 36 120 50 C116.5 36 110.5 30 97 26 C110.5 22 116.5 16 120 2 Z"/></svg></a>
+      <a class="ttm-home" href="../../" title="Two Teachers Make — retour à l'accueil" aria-label="Two Teachers Make — retour à l'accueil"><svg viewBox="0 0 240 150" aria-hidden="true" focusable="false"><path fill="#35c4ae" d="M28 42 C58 24 94 28 116 56 L116 116 C94 92 58 86 28 98 Z"/><path fill="#ffc93c" d="M212 42 C182 24 146 28 124 56 L124 116 C146 92 182 86 212 98 Z"/><path fill="#fdf6e0" d="M120 2 C123.5 16 129.5 22 143 26 C129.5 30 123.5 36 120 50 C116.5 36 110.5 30 97 26 C110.5 22 116.5 16 120 2 Z"/></svg></a>
     </header>
 
     <!-- The game itself, embedded from Google Apps Script.
          The long script URL lives only here, in the frame source —
          visitors see twoteachersmake.ca/joueprends/jouer/ in the address bar. -->
-    <iframe
+    <iframe id="game-frame" tabindex="-1"
       src="https://script.google.com/macros/s/AKfycbwGMne8VLTAdHQx1E_LDBkKX3xtCpfRFlGHoC7gi7C-Qm6Da2Th-JafVcX_wP_CaarqQA/exec"
       title="Joueprends — édition autonome"
       allowfullscreen
