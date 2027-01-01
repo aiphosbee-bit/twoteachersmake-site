@@ -28,6 +28,7 @@
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
   /* Overlay: full-stage panel for the menu and the end screen */
   .overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; overflow-y: auto; gap: 14px; background: rgba(40,40,40,.88); text-align: center; padding: 28px 20px; box-sizing: border-box; }
+  #menu { padding: 18px 20px; gap: 9px; } /* the menu is the first screen a kid sees: tighter spacing so title + personnage + difficulté fit the hosted frame with no scroll */
   /* Overlay hidden state */
   .hidden { display: none !important; }
   /* Overlay headings */
@@ -96,7 +97,6 @@
     #wrap { width: min(1376px, 100%, calc((100dvh - 128px) * 1.7917)); }
   }
 </style>
-
 </head>
 <body>
 <div id="wrap">
@@ -107,13 +107,7 @@
     <div id="menu" class="overlay">
       <h1>L’atelier des potions</h1>
       <p id="menuDevNote" class="hidden"><strong>ART PROCÉDURAL INTÉGRÉ</strong> — les painters sont branchés dans le prototype. Le greyblock reste en réserve : mets un painter à null dans le registre PAINTERS et son bloc gris revient.</p>
-      <p>Un client commande une potion. <strong>1.</strong> Clique le bon bocal sur l’étagère. <strong>2.</strong> Glisse la fiole avec la bonne conjugaison dans le chaudron (ou clique la fiole). <strong>Au clavier :</strong> touches 1 à 8 pour les bocaux, 1 à 3 pour les fioles. <strong>(f)</strong> = au féminin : au passé composé avec « être », le participe prend un « e » de plus (all<strong>ée</strong>, ven<strong>ue</strong>…).</p>
-      <p id="treasureLine" class="note" style="color:#f6c563;"></p>
-      <div class="row">
-        <button data-diff="facile">Facile — 5 min · Présent (-er) · Clients très patients</button>
-        <button data-diff="moyen">Moyen — 5 min · Temps progressifs · Patience normale</button>
-        <button data-diff="difficile">Difficile — 5 min · Tous les temps · Bocal sosie !</button>
-      </div>
+      <p>Un client commande une potion. <strong>1.</strong> Clique le bon bocal. <strong>2.</strong> Verse la fiole avec la bonne conjugaison.</p>
       <!-- Appearance picker: make the apprentice look like you (options come from the avatar painter itself) -->
       <div id="avatarBox">
         <canvas id="avatarPreview" width="150" height="200"></canvas>
@@ -126,6 +120,18 @@
           <div id="avPresets"></div>
         </div>
       </div>
+      <div class="row">
+        <button data-diff="facile">Facile — 5 min · Présent (-er) · Clients très patients</button>
+        <button data-diff="moyen">Moyen — 5 min · Temps progressifs · Patience normale</button>
+        <button data-diff="difficile">Difficile — 5 min · Tous les temps · Bocal sosie !</button>
+      </div>
+      <div class="row"><button id="btnHelp">❓ Comment jouer ?</button></div>
+      <div id="helpPanel" class="hidden" style="max-width:640px;">
+        <p><strong>Le jeu :</strong> un client commande une potion. <strong>1.</strong> Clique le bon bocal sur l’étagère. <strong>2.</strong> Glisse la fiole avec la bonne conjugaison dans le chaudron (ou clique la fiole).</p>
+        <p><strong>Au clavier :</strong> touches 1 à 8 pour les bocaux, 1 à 3 pour les fioles. <strong>(f)</strong> = au féminin : au passé composé avec « être », le participe prend un « e » de plus (all<strong>ée</strong>, ven<strong>ue</strong>…).</p>
+        <p><strong>L’or :</strong> chaque potion rapporte de l’or. Pendant la partie, tu peux acheter un indice (30 or) ou de la patience (50 or) avec les boutons sous le jeu. Ton or s’ajoute au Trésor de l’atelier — il reste d’une partie à l’autre !</p>
+        <p id="treasureLine" class="note" style="color:#f6c563;"></p>
+      </div>
       <p class="note hidden" id="auditNote">Clauses corrigées selon l’audit du 2026-12-30 (chanter, danser, jouer, grandir, entendre, verser, aller, réussir).</p>
     </div>
     <!-- Mini-lesson overlay: the conjugation cheat-sheet (Joueprends rule: a mini-leçon with every pack) -->
@@ -136,7 +142,7 @@
         <p><strong style="color:#f6c563;">Futur simple.</strong> Infinitif + ai, as, a, ons, ez, ont. Les verbes en <strong>-re</strong> perdent leur « e » final (vendre → je vendr<strong>ai</strong>). Tiges spéciales : être → <strong>ser-</strong>, avoir → <strong>aur-</strong>, aller → <strong>ir-</strong>, faire → <strong>fer-</strong>, venir → <strong>viendr-</strong>.</p>
         <p><strong style="color:#f6c563;">Imparfait.</strong> Tige du « nous » au présent (sans -ons) + ais, ais, ait, ions, iez, aient. Exceptions : être → <strong>ét-</strong> (j’étais) · devant « i », le « e » de mélanger tombe (nous mélan<strong>gions</strong>, pas *mélangeions*).</p>
         <p><strong style="color:#f6c563;">Passé composé.</strong> Avoir ou être au présent + participe passé (-er → -é, finir → fini, attendre → attendu). Avec <strong>être</strong>, le participe s’accorde : aller, arriver, partir, venir → elle est all<strong>ée</strong>, elles sont part<strong>ies</strong>. Et avec <strong>nous (f)</strong> / <strong>vous (f)</strong> : nous sommes all<strong>ées</strong>, vous êtes ven<strong>ues</strong>.</p>
-        <p><strong style="color:#f6c563;">Lire la commande.</strong> L’indice de temps dit tout : <em>maintenant</em> → présent · <em>demain</em> → futur · <em>hier, ce matin, l’autre jour</em> → passé composé (une fois, fini !) · <em>autrefois, chaque soir, à cette époque</em> → imparfait (habitude, décor).</p>
+        <p><strong style="color:#f6c563;">Lire la commande.</strong> L’indice de temps dit tout : <em>maintenant</em> → présent · <em>demain</em> → futur · <em>hier, ce matin, l’autre jour</em> → passé composé (une fois, fini !) · <em>autrefois, jadis, dans le temps, à cette époque</em> → imparfait (habitude, décor).</p>
       </div>
       <div class="row"><button id="lessonClose">Retour au jeu</button></div>
     </div>
@@ -149,7 +155,7 @@
     </div>
   </div>
   <!-- Control bar: greyblock tools -->
-  <div id="bar">
+  <div id="bar" class="hidden">
     <button id="btnPause">⏸ Pause</button>
     <button id="btnMute">🔊 Son : oui</button>
     <button id="btnListen">🔊 Écouter la commande</button>
@@ -5761,6 +5767,7 @@ function startGame(diff) { S.kbMode = false; // bubble wording starts as mouse i
   S.errors = 0; S.lastKey = ''; S.shelfOrderIds = null; S.banner = null; S.smokes = []; S.particles = []; S.texts = []; S.pour = null; S.paused = false; S.hintPause = 0; // effects reset (no pour in flight, unpaused, no leftover hint freeze)
   S.liquid = { base: '#888888', light: '#bbbbbb' };                                          // cauldron starts grey (greyblock!)
   document.getElementById('menu').classList.add('hidden');                                    // hide the menu overlay
+  document.getElementById('bar').classList.remove('hidden');                                  // show the run controls now that a run is starting
   document.getElementById('end').classList.add('hidden');                                     // hide the end overlay
   nextCustomer(true);                                                                         // bring in the first customer
 }
@@ -5894,6 +5901,7 @@ function endGame() {
   document.getElementById('endText').textContent = S.score + ' pièces d’or · ' + S.potions + ' potion' + (S.potions === 1 ? '' : 's') + ' · meilleure série ×' + S.bestStreak + ' · record : ' + best + ' or · Trésor : ' + S.treasure + ' or — ' + rankFor(S.treasure); // summary line, with the Trésor and rank
   const tl = { present: 'Présent', futur: 'Futur simple', imparfait: 'Imparfait', passe_compose: 'Passé composé' }; // tense names for the snapshot
   document.getElementById('endStats').textContent = Object.keys(S.stats).map(k => tl[k] + ' : ' + S.stats[k].orders + ' commande' + (S.stats[k].orders === 1 ? '' : 's') + ', ' + S.stats[k].errors + ' erreur' + (S.stats[k].errors === 1 ? '' : 's')).join(' · '); // per-tense snapshot: what to re-teach on Monday
+  document.getElementById('bar').classList.add('hidden');
   document.getElementById('end').classList.remove('hidden');                                  // show the end overlay
 }
 // update: advance the whole simulation by dt seconds.
@@ -6166,6 +6174,7 @@ function syncPauseBtn() { document.getElementById('btnPause').textContent = S.pa
 function togglePause() { if (S.lessonOpen) return; S.paused = !S.paused; if (S.paused && typeof speechSynthesis !== 'undefined') speechSynthesis.cancel(); syncPauseBtn(); } // flip pause and relabel — never from behind the mini-leçon, and pausing stops any read-aloud in flight
 function toggleMute() { S.muted = !S.muted; document.getElementById('btnMute').textContent = S.muted ? '🔇 Son : non' : '🔊 Son : oui'; if (S.muted && typeof speechSynthesis !== 'undefined') speechSynthesis.cancel(); } // flip mute and relabel — and stop any reading already in progress
 document.getElementById('btnPause').addEventListener('click', togglePause);
+const helpPanel = document.getElementById('helpPanel'); if (helpPanel) document.getElementById('btnHelp').addEventListener('click', () => helpPanel.classList.toggle('hidden')); // « Comment jouer ? » opens the full instructions (and the Trésor) only when a student asks for them
 document.getElementById('btnQuit').addEventListener('click', () => { if (S.screen === 'playing') endGame(); }); // Terminer: end the run gracefully (summary + banked best) — the exit a substitute looks for on a shared Chromebook         // pause button
 document.getElementById('btnMute').addEventListener('click', toggleMute);           // mute button
 document.getElementById('btnHint').addEventListener('click', buyHint);              // spend gold on a hint
