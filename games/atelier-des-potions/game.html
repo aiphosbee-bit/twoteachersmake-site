@@ -28,7 +28,8 @@
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
   /* Overlay: full-stage panel for the menu and the end screen */
   .overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; overflow-y: auto; gap: 14px; background: rgba(40,40,40,.88); text-align: center; padding: 28px 20px; box-sizing: border-box; }
-  #menu { padding: 18px 20px; gap: 9px; } /* the menu is the first screen a kid sees: tighter spacing so title + personnage + difficulté fit the hosted frame with no scroll */
+  #menu { padding: 18px 20px; gap: 9px; }
+  .menuStep { display: flex; flex-direction: column; align-items: center; gap: 9px; } /* each menu step is one calm job: create your brewer, then pick a level */ /* the menu is the first screen a kid sees: tighter spacing so title + personnage + difficulté fit the hosted frame with no scroll */
   /* Overlay hidden state */
   .hidden { display: none !important; }
   /* Overlay headings */
@@ -108,29 +109,40 @@
       <h1>L’atelier des potions</h1>
       <p id="menuDevNote" class="hidden"><strong>ART PROCÉDURAL INTÉGRÉ</strong> — les painters sont branchés dans le prototype. Le greyblock reste en réserve : mets un painter à null dans le registre PAINTERS et son bloc gris revient.</p>
       <p>Un client commande une potion. <strong>1.</strong> Clique le bon bocal. <strong>2.</strong> Verse la fiole avec la bonne conjugaison.</p>
-      <!-- Appearance picker: make the apprentice look like you (options come from the avatar painter itself) -->
-      <div id="avatarBox">
-        <canvas id="avatarPreview" width="150" height="200"></canvas>
-        <div id="avatarControls">
-          <label>Peau <select id="avSkin"></select></label>
-          <label>Cheveux <select id="avHair"></select></label>
-          <label>Couleur <select id="avHairColor"></select></label>
-          <label>Foulard <select id="avScarf"></select></label>
-          <label>Chapeau <select id="avHat"></select></label>
-          <div id="avPresets"></div>
+      <!-- Step 1: create-a-player — a preset is one tap; the fine-tuning lives behind « Personnaliser » -->
+      <div id="menuStep1" class="menuStep">
+        <h2 style="font-size:clamp(18px,2.4vw,26px);">🎨 Crée ton personnage</h2>
+        <div id="avatarBox">
+          <canvas id="avatarPreview" width="150" height="200"></canvas>
+          <div id="avatarControls">
+            <div id="avPresets"></div>
+            <div class="row"><button id="btnCustom" type="button">✏️ Personnaliser</button></div>
+            <div id="avCustom" class="hidden">
+              <label>Peau <select id="avSkin"></select></label>
+              <label>Cheveux <select id="avHair"></select></label>
+              <label>Couleur <select id="avHairColor"></select></label>
+              <label>Foulard <select id="avScarf"></select></label>
+              <label>Chapeau <select id="avHat"></select></label>
+            </div>
+          </div>
         </div>
+        <div class="row"><button id="btnToLevels" type="button">Continuer ➜</button></div>
       </div>
-      <div class="row">
-        <button data-diff="facile">Facile — 5 min · Présent (-er) · Clients très patients</button>
-        <button data-diff="moyen">Moyen — 5 min · Temps progressifs · Patience normale</button>
-        <button data-diff="difficile">Difficile — 5 min · Tous les temps · Bocal sosie !</button>
-      </div>
-      <div class="row"><button id="btnHelp">❓ Comment jouer ?</button></div>
+      <!-- Step 2: pick a level (and, only if wanted, the full instructions) -->
+      <div id="menuStep2" class="menuStep hidden">
+        <h2 style="font-size:clamp(18px,2.4vw,26px);">Choisis ton niveau</h2>
+        <div class="row">
+          <button data-diff="facile">Facile — 5 min · Présent (-er) · Clients très patients</button>
+          <button data-diff="moyen">Moyen — 5 min · Temps progressifs · Patience normale</button>
+          <button data-diff="difficile">Difficile — 5 min · Tous les temps · Bocal sosie !</button>
+        </div>
+        <div class="row"><button id="btnBackChar" type="button">⬅ Personnage</button><button id="btnHelp">❓ Comment jouer ?</button></div>
       <div id="helpPanel" class="hidden" style="max-width:640px;">
         <p><strong>Le jeu :</strong> un client commande une potion. <strong>1.</strong> Clique le bon bocal sur l’étagère. <strong>2.</strong> Glisse la fiole avec la bonne conjugaison dans le chaudron (ou clique la fiole).</p>
         <p><strong>Au clavier :</strong> touches 1 à 8 pour les bocaux, 1 à 3 pour les fioles. <strong>(f)</strong> = au féminin : au passé composé avec « être », le participe prend un « e » de plus (all<strong>ée</strong>, ven<strong>ue</strong>…).</p>
         <p><strong>L’or :</strong> chaque potion rapporte de l’or. Pendant la partie, tu peux acheter un indice (30 or) ou de la patience (50 or) avec les boutons sous le jeu. Ton or s’ajoute au Trésor de l’atelier — il reste d’une partie à l’autre !</p>
         <p id="treasureLine" class="note" style="color:#f6c563;"></p>
+      </div>
       </div>
       <p class="note hidden" id="auditNote">Clauses corrigées selon l’audit du 2026-12-30 (chanter, danser, jouer, grandir, entendre, verser, aller, réussir).</p>
     </div>
@@ -6174,7 +6186,11 @@ function syncPauseBtn() { document.getElementById('btnPause').textContent = S.pa
 function togglePause() { if (S.lessonOpen) return; S.paused = !S.paused; if (S.paused && typeof speechSynthesis !== 'undefined') speechSynthesis.cancel(); syncPauseBtn(); } // flip pause and relabel — never from behind the mini-leçon, and pausing stops any read-aloud in flight
 function toggleMute() { S.muted = !S.muted; document.getElementById('btnMute').textContent = S.muted ? '🔇 Son : non' : '🔊 Son : oui'; if (S.muted && typeof speechSynthesis !== 'undefined') speechSynthesis.cancel(); } // flip mute and relabel — and stop any reading already in progress
 document.getElementById('btnPause').addEventListener('click', togglePause);
-const helpPanel = document.getElementById('helpPanel'); if (helpPanel) document.getElementById('btnHelp').addEventListener('click', () => helpPanel.classList.toggle('hidden')); // « Comment jouer ? » opens the full instructions (and the Trésor) only when a student asks for them
+const helpPanel = document.getElementById('helpPanel'); if (helpPanel) document.getElementById('btnHelp').addEventListener('click', () => helpPanel.classList.toggle('hidden'));
+const step1 = document.getElementById('menuStep1'), step2 = document.getElementById('menuStep2'); // the two menu steps
+document.getElementById('btnToLevels').addEventListener('click', () => { step1.classList.add('hidden'); step2.classList.remove('hidden'); }); // Continuer: character done, choose a level
+document.getElementById('btnBackChar').addEventListener('click', () => { step2.classList.add('hidden'); step1.classList.remove('hidden'); }); // back to the character
+const avCustom = document.getElementById('avCustom'); document.getElementById('btnCustom').addEventListener('click', () => avCustom.classList.toggle('hidden')); // the five fine-tuning selects appear only on request — presets carry most students // « Comment jouer ? » opens the full instructions (and the Trésor) only when a student asks for them
 document.getElementById('btnQuit').addEventListener('click', () => { if (S.screen === 'playing') endGame(); }); // Terminer: end the run gracefully (summary + banked best) — the exit a substitute looks for on a shared Chromebook         // pause button
 document.getElementById('btnMute').addEventListener('click', toggleMute);           // mute button
 document.getElementById('btnHint').addEventListener('click', buyHint);              // spend gold on a hint
@@ -6203,7 +6219,7 @@ if (DEBUG) { for (const id of ['devBar', 'menuDevNote', 'auditNote']) { const n 
 // Menu buttons: start the game at the chosen difficulty.
 for (const btn of document.querySelectorAll('[data-diff]')) btn.addEventListener('click', () => { startGame(btn.dataset.diff); syncPauseBtn(); });
 // Restart button: back to the menu.
-document.getElementById('again').addEventListener('click', () => { document.getElementById('end').classList.add('hidden'); document.getElementById('menu').classList.remove('hidden'); S.screen = 'menu'; S.paused = false; syncPauseBtn(); });
+document.getElementById('again').addEventListener('click', () => { document.getElementById('end').classList.add('hidden'); document.getElementById('menu').classList.remove('hidden'); document.getElementById('menuStep1').classList.add('hidden'); document.getElementById('menuStep2').classList.remove('hidden'); S.screen = 'menu'; S.paused = false; syncPauseBtn(); }); // Rejouer returns to the LEVEL step — the character they made is kept
 // Label toggle: show/hide the magenta asset tags.
 document.getElementById('toggleLabels').addEventListener('click', e => { S.showLabels = !S.showLabels; e.target.textContent = 'Étiquettes art : ' + (S.showLabels ? 'oui' : 'non'); });
 // Slots toggle: show/hide the contentBox / drop-radius guides.
@@ -6233,7 +6249,7 @@ if (typeof LIB_AVATAR !== 'undefined') { // painted build only — the greyblock
   wire('avSkin', 'skin'); wire('avHair', 'hair'); wire('avHairColor', 'hairColor'); wire('avScarf', 'scarf'); wire('avHat', 'hat'); // all five dropdowns
   const pv = document.getElementById('avPresets');                                    // preset chip container
   LIB_AVATAR.PRESETS.forEach((preset, i) => { const btn = document.createElement('button'); btn.textContent = AV_FR.presets[i] || preset.name; btn.addEventListener('click', () => { S.appearance = { skin: preset.skin, hair: preset.hair, hairColor: preset.hairColor, scarf: preset.scarf, hat: preset.hat }; saveAppearance(); syncAvatarControls(); }); pv.appendChild(btn); }); // one chip per ready-made look
-} else { const box = document.getElementById('avatarBox'); if (box) box.style.display = 'none'; } // greyblock: hide the picker (no painter to preview with)
+} else { const box = document.getElementById('avatarBox'); if (box) box.style.display = 'none'; const st1 = document.getElementById('menuStep1'), st2 = document.getElementById('menuStep2'); if (st1 && st2) { st1.classList.add('hidden'); st2.classList.remove('hidden'); } } // greyblock: no painter, no character step — go straight to levels
 // drawAvatarPreview: paint the menu preview with the current appearance (called from the main loop while the menu is up).
 function drawAvatarPreview() {
   const pvCanvas = document.getElementById('avatarPreview');                          // the little preview canvas in the menu
