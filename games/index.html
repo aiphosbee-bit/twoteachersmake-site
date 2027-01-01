@@ -133,6 +133,9 @@
       }
       /* Game name inside a card, in the display font. */
       .card h3{font-family:"Baloo 2",system-ui,sans-serif; margin:0 0 6px; font-size:1.4rem}
+      /* Preview image at the top of a game card: a real screenshot of the
+         game itself, so the card shows the art the link actually leads to. */
+      .card img.preview{display:block; width:100%; height:auto; border-radius:12px; margin:0 0 12px}
       /* A French game's name in yellow, as on the Joueprends page. */
       .card h3 .fr{color:var(--yellow)}
       /* Card description in the softer colour. */
@@ -201,6 +204,7 @@
           <!-- L'atelier des potions: the French conjugation potion game.
                data-search carries the keywords (English + French) the search matches against. -->
           <a class="card" href="atelier-des-potions/" data-search="atelier des potions potion potions conjugaison conjugation verbes verbs francais french immersion brewery brewing etre avoir present futur simple imparfait passe compose ingredients jars">
+            <img class="preview" src="assets/atelier-des-potions-preview.webp" width="1052" height="587" loading="lazy" alt="Inside L'atelier des potions: the potion workshop, with labelled ingredient jars on wooden shelves, a cauldron over the fire, and a customer's order to fill." />
             <h3><span class="fr">L'atelier des potions</span></h3>
             <p>Brew the right potion for each customer by choosing the jar — then pouring the correctly conjugated verb. Present, futur simple, imparfait and passé composé, for French Immersion grades 6 to 8.</p>
             <p>One round takes about 5 minutes · Progress is saved on this device</p>
