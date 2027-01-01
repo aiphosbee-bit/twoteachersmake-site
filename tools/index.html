@@ -1,0 +1,216 @@
+<!doctype html>
+<!-- Two Teachers Make — Small Games page at twoteachersmake.ca/games/.
+     One self-contained page, no server: styling in <style>, theme script in <head>,
+     search script at the end of <body>. Same look as the homepage, on purpose. -->
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Scale correctly on phones and respect notches/safe areas. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- This page supports both dark and light themes (see the theme script below). -->
+    <meta name="color-scheme" content="dark light" />
+    <!-- Favicon: the open-book mark at the site root, one folder up from here. -->
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <title>Teacher Tools — Two Teachers Make</title>
+    <meta name="description" content="Teacher Tools — small, practical tools for the jobs around teaching, from Two Teachers Make. Coming soon." />
+    <meta property="og:title" content="Teacher Tools — Two Teachers Make" />
+    <meta property="og:description" content="Teacher Tools — small, practical tools for the jobs around teaching, from Two Teachers Make. Coming soon." />
+    <meta property="og:type" content="website" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <!-- Apply the saved theme (or the system preference) before anything paints,
+         so visitors never see a flash of the wrong colours. -->
+    <script>
+      (function () { // wrap everything in a function so nothing leaks into the page
+        var saved = null; // will hold the visitor's saved choice, if any
+        try { saved = localStorage.getItem("ttm-theme"); } catch (e) { saved = null; } // storage can be blocked; fail quietly
+        var theme = saved; // start from the saved choice
+        if (!theme) { // no saved choice yet: follow the visitor's system setting
+          theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"; // light system -> light, otherwise dark
+        }
+        document.documentElement.setAttribute("data-theme", theme); // stamp the choice on <html> so the CSS can use it
+      })(); // run immediately
+    </script>
+    <!-- Rounded display font + readable body font, loaded from Google Fonts. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+    <style>
+      /* ===== Dark palette (the default) — same values as the homepage =====
+         Each --name line defines one colour, reused everywhere via var(--name). */
+      :root{
+        --bg:#141b34;        /* deep navy page background */
+        --panel:#1e2749;     /* card background */
+        --panel2:#27335f;    /* card borders and secondary fills */
+        --ink:#f2f4ff;       /* main text, near-white */
+        --muted:#aab3d6;     /* softer text for supporting lines */
+        --teal:#3fd9c0;      /* brand teal accent */
+        --yellow:#ffd93d;    /* brand yellow accent */
+        --spark:#fdf6e0;      /* logo sparkle colour on dark backgrounds */
+        color-scheme:dark;   /* scrollbars and controls match the dark theme */
+      }
+      /* ===== Light palette — same variable names, warm-paper values ===== */
+      html[data-theme="light"]{
+        --bg:#f6f3ec;        /* warm paper background */
+        --panel:#ffffff;     /* card background */
+        --panel2:#e3ddcd;    /* card borders and secondary fills */
+        --ink:#1c2440;       /* main text, deep navy */
+        --muted:#57607e;     /* softer text for supporting lines */
+        --teal:#0e7a68;      /* deeper teal so it stays readable on white */
+        --yellow:#8f6204;    /* deeper amber so it stays readable on white */
+        --spark:#e79d00;      /* logo sparkle colour on light backgrounds */
+        color-scheme:light;  /* scrollbars and controls match the light theme */
+      }
+      /* Border-box everywhere so padding never widens elements past the screen. */
+      *{box-sizing:border-box}
+      /* Page body: themed background, centred column, comfortable padding. */
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:"Nunito",system-ui,sans-serif;
+        min-height:100vh; display:flex; flex-direction:column; align-items:center;
+        padding:24px 20px 40px;
+      }
+      /* Centred content column, never wider than 640px — same as the homepage. */
+      main{width:100%; max-width:640px; text-align:center}
+      /* Top row holds the theme toggle, pushed to the right. */
+      .topbar{width:100%; max-width:640px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:24px}
+      /* Skip link: hidden off the top until a keyboard user tabs to it, then it appears. */
+      .skip-link{position:absolute; left:16px; top:-60px; z-index:30; background:var(--panel); color:var(--ink); border:1px solid var(--panel2); border-radius:999px; padding:10px 16px; font-weight:700; text-decoration:none; transition:top .15s ease}
+      .skip-link:focus{top:12px}
+      /* Visible keyboard focus on interactive elements (WCAG). */
+      a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--teal); outline-offset:2px}
+      /* The toggle is a quiet pill button in panel colours. */
+      .theme-toggle{
+        background:var(--panel); color:var(--ink); border:1px solid var(--panel2);
+        border-radius:999px; padding:6px 14px; font:inherit; font-size:.9rem; cursor:pointer;
+      }
+      /* The navigation bar: logo home-link, page links, then the theme toggle. */
+      .brand-home{display:inline-flex; text-decoration:none}
+      /* The logo inside the bar: 42px wide, crisp at any size. */
+      .brand-home svg{width:42px; height:auto; display:block}
+      /* The link row: pushes itself to the right, wraps under on narrow screens. */
+      .sitenav{display:flex; flex-wrap:wrap; gap:2px; margin-left:auto}
+      /* One nav link: quiet pill, soft text colour. */
+      .sitenav a{color:var(--muted); text-decoration:none; font-weight:700; font-size:.95rem; padding:8px 11px; border-radius:999px}
+      /* Hover and the current page's link: panel fill, full-strength text. */
+      .sitenav a:hover{background:var(--panel); color:var(--ink)}
+      .sitenav a.current{background:var(--panel); color:var(--ink)}
+      /* Page title in the display font. */
+      h1{
+        font-family:"Baloo 2",system-ui,sans-serif; font-weight:800;
+        font-size:clamp(2rem,7vw,3rem); line-height:1.1; margin:0 0 10px;
+      }
+      /* Teal on "Games" — the same accent trick as the wordmark. */
+      h1 .accent{color:var(--teal)}
+      /* Tagline under the title, in the softer text colour. */
+      .tagline{color:var(--muted); font-size:1.1rem; margin:0 0 28px}
+      /* The brand logo above the title: centred, same size as the other pages' small mark. */
+      .logo-mark{display:block; margin:0 auto 14px; width:88px; height:auto}
+      /* Search row: a label above a full-width input, left-aligned for typing. */
+      .search{text-align:left; margin:0 0 32px}
+      /* Search label: small, bold, a little breathing room under it. */
+      .search label{display:block; font-weight:700; margin:0 0 8px}
+      /* Search input: panel fill and border, rounded, big enough to tap easily. */
+      .search input{
+        width:100%; background:var(--panel); color:var(--ink);
+        border:1px solid var(--panel2); border-radius:12px;
+        padding:12px 16px; font:inherit; font-size:1rem;
+      }
+      /* The "no matches" line starts hidden; the search script shows it when needed. */
+      .no-results{display:none; color:var(--muted); text-align:center; margin:0 0 24px}
+      /* One language section: heading left-aligned, cards stacked under it. */
+      .lang{margin:0 0 36px}
+      /* Language heading in the display font, left-aligned like the cards. */
+      .lang h2{
+        font-family:"Baloo 2",system-ui,sans-serif; font-size:1.6rem;
+        margin:0 0 14px; text-align:left;
+      }
+      /* Game cards stack vertically with breathing room. */
+      .cards{display:flex; flex-direction:column; gap:16px; text-align:left}
+      /* One game card: panel fill, soft border, rounded corners — homepage style. */
+      .card{
+        background:var(--panel); border:1px solid var(--panel2); border-radius:16px;
+        padding:20px 22px; text-decoration:none; color:var(--ink); display:block;
+      }
+      /* Game name inside a card, in the display font. */
+      .card h3{font-family:"Baloo 2",system-ui,sans-serif; margin:0 0 6px; font-size:1.4rem}
+      /* Preview image at the top of a game card: a real screenshot of the
+         game itself, so the card shows the art the link actually leads to. */
+      .card img.preview{display:block; width:100%; height:auto; border-radius:12px; margin:0 0 12px}
+      /* A French game's name in yellow, as on the Joueprends page. */
+      .card h3 .fr{color:var(--yellow)}
+      /* Card description in the softer colour. */
+      .card p{color:var(--muted); margin:0}
+      /* The French line inside a card keeps the muted colour but stands apart a little. */
+      .card p.fr-line{margin-top:6px}
+      /* The first French line opens the French block: a full paragraph gap
+         separates it from the English block above. */
+      .card p.fr-first{margin-top:14px}
+      /* The "nothing here yet" card is quieter — dashed border, no link. */
+      .card.soon{border-style:dashed; opacity:.85}
+      /* Footer line: small, soft, honest. */
+      footer{width:100%; max-width:640px; margin-top:40px; color:var(--muted); font-size:.9rem; text-align:center}
+      footer a{color:var(--muted)}
+    </style>
+  </head>
+  <body>
+    <!-- Skip link: lets keyboard and screen-reader users jump past the navigation. -->
+    <a class="skip-link" href="#content">Skip to content</a>
+      <header class="topbar">
+        <a class="brand-home" href="../" aria-label="Two Teachers Make — home"><svg viewBox="0 0 252 150" aria-hidden="true" focusable="false"><path fill="#35c4ae" d="M0 52 C24 40 44 38 62 40 C88 44 108 54 120 66 L120 150 C96 132 48 118 0 126 Z"/><path fill="#ffc93c" d="M252 52 C228 40 208 38 190 40 C164 44 144 54 132 66 L132 150 C156 132 204 118 252 126 Z"/><path fill="var(--spark)" d="M126 0 C133 20 140 24 152 29 C140 34 133 38 126 58 C119 38 112 34 100 29 C112 24 119 20 126 0 Z"/></svg></a>
+        <nav class="sitenav" aria-label="Site">
+          <a href="../games/">Small Games</a>
+          <a href="../joueprends/">Joueprends</a>
+          <a href="./" class="current" aria-current="page">Teacher Tools</a>
+          <a href="../process/">How We Make Things</a>
+          <a href="../about/">Who We Are</a>
+        </nav>
+        <button class="theme-toggle" id="themeToggle" type="button">☀ Light mode</button>
+      </header>
+    <main id="content">
+      <!-- The brand mark: an open book (teal + yellow pages) with a sparkle,
+           the same inline vector as the homepage, process and about pages. -->
+      <svg class="logo-mark" viewBox="0 0 252 150" role="img" aria-label="Two Teachers Make logo — an open book">
+        <!-- Left page, in brand teal. -->
+        <path fill="#35c4ae" d="M0 52 C24 40 44 38 62 40 C88 44 108 54 120 66 L120 150 C96 132 48 118 0 126 Z"/>
+        <!-- Right page, in brand yellow. -->
+        <path fill="#ffc93c" d="M252 52 C228 40 208 38 190 40 C164 44 144 54 132 66 L132 150 C156 132 204 118 252 126 Z"/>
+        <!-- The sparkle above the book; its colour swaps with the theme (see --spark). -->
+        <path fill="var(--spark)" d="M126 0 C133 20 140 24 152 29 C140 34 133 38 126 58 C119 38 112 34 100 29 C112 24 119 20 126 0 Z"/>
+      </svg>
+      <!-- Page title and one honest line about what lives here. -->
+      <h1>Teacher <span class="accent">Tools</span></h1>
+      <p class="tagline">Small, practical tools for the jobs around teaching — the assembling, laying out and organising that eats the evening. Built by two working teachers, tested in real classrooms.</p>
+
+      <!-- Nothing is uploaded yet, so the shelf says so, plainly. -->
+      <div class="cards">
+        <div class="card soon">
+          <h3>Coming soon</h3>
+          <p>The first teacher tools are being finished and tested in our own classrooms. When they are ready, they will live here — free or pay-what-you-want, like everything we make — and we will announce each one on Instagram and Ko-fi as it lands.</p>
+          <p class="fr-line" lang="fr">Bientôt — les premiers outils pour les profs sont en préparation, à l'essai dans nos propres classes.</p>
+        </div>
+      </div>
+    </main>
+      <footer>
+        <p><a href="../">Two Teachers Make</a> · <a href="../games/">Small Games</a> · <a href="../process/">How We Make Things</a><br />Find us on <a href="https://ko-fi.com/C7O42DESUI" target="_blank" rel="noopener">Ko-fi</a> and <a href="https://www.instagram.com/twoteachersmake/" target="_blank" rel="noopener">Instagram</a> as <a href="https://www.instagram.com/twoteachersmake/" target="_blank" rel="noopener">@twoteachersmake</a>.</p>
+      </footer>
+
+    <!-- Theme toggle wiring: flip the theme, remember the choice for next time. -->
+    <script>
+      (function () { // keep the wiring in its own little world
+        var btn = document.getElementById("themeToggle"); // find the toggle button
+        function label() { // set the button's words from the current theme
+          var dark = document.documentElement.getAttribute("data-theme") !== "light"; // true while we are in dark mode
+          btn.textContent = dark ? "☀ Light mode" : "☾ Dark mode"; // the button offers the OTHER mode
+        }
+        label(); // set the right words on first load
+        btn.addEventListener("click", function () { // when the button is clicked...
+          var next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light"; // pick the opposite theme
+          document.documentElement.setAttribute("data-theme", next); // apply it
+          try { localStorage.setItem("ttm-theme", next); } catch (e) {} // remember it for the next visit; ignore storage errors
+          label(); // refresh the button's words
+        }); // end of click wiring
+      })(); // run immediately
+    </script>
+
+  </body>
+</html>
